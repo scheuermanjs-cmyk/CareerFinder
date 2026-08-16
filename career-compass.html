@@ -1,0 +1,2691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Waypoint — Find the career worth building toward</title>
+<meta name="description" content="Answer a short set of questions and get a real career match, with a concrete action plan and curated resources.">
+<meta name="theme-color" content="#0D1215">
+<meta property="og:title" content="Waypoint — Find the career worth building toward">
+<meta property="og:description" content="Answer 32 short questions and get a specific career match out of 50 paths, with a real action plan and curated resources.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Waypoint — Find the career worth building toward">
+<meta name="twitter:description" content="Answer 32 short questions and get a specific career match out of 50 paths, with a real action plan and curated resources.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='11.5' fill='%230D1215' stroke='%23CC9A3A' stroke-width='1.4'/%3E%3Cpath d='M13 5 L15.4 11.4 L21 13 L15.4 14.6 L13 21 L10.6 14.6 L5 13 L10.6 11.4 Z' fill='%23CC9A3A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #0D1215;
+    --ink-2: #151C21;
+    --ink-3: #1C242A;
+    --ink-4: #283238;
+    --ink-5: #344046;
+    --paper: #EFE9DA;
+    --paper-dim: #ACA598;
+    --paper-faint: #938C7E;
+    --brass: #CC9A3A;
+    --brass-light: #E8BD63;
+    --teal: #57999A;
+    --teal-dim: #375F60;
+    --rose: #B5566B;
+    --grid-line: rgba(87,153,154,0.10);
+    --radius: 16px;
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --shadow-sm: 0 2px 8px -2px rgba(0,0,0,0.35);
+    --shadow-md: 0 12px 32px -12px rgba(0,0,0,0.55);
+    --shadow-lg: 0 24px 60px -20px rgba(0,0,0,0.65);
+    --ease: cubic-bezier(.22,1,.36,1);
+    --cat-tech: #57999A;
+    --cat-business: #CC9A3A;
+    --cat-health: #C97A8C;
+    --cat-science: #7FA36B;
+    --cat-creative: #A491C7;
+    --cat-civic: #6E93B8;
+    --cat-trades: #C4824F;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse 1200px 700px at 15% -10%, rgba(87,153,154,0.08), transparent 60%),
+      radial-gradient(ellipse 900px 600px at 100% 10%, rgba(204,154,58,0.05), transparent 55%),
+      var(--ink);
+    color:var(--paper);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+  img,svg{ display:block; max-width:100%; }
+  a{ color:inherit; }
+  ::selection{ background:var(--brass); color:var(--ink); }
+
+  ::-webkit-scrollbar{ width:11px; height:11px; }
+  ::-webkit-scrollbar-track{ background:var(--ink); }
+  ::-webkit-scrollbar-thumb{ background:var(--ink-4); border-radius:10px; border:3px solid var(--ink); }
+  ::-webkit-scrollbar-thumb:hover{ background:var(--ink-5); }
+  html{ scrollbar-color: var(--ink-4) var(--ink); scrollbar-width:thin; }
+
+  .mono, .eyebrow, .q-eyebrow, .nav-cta, .btn-primary, .btn-ghost,
+  .cf-top, .cf-percent, .result-eyebrow, .block-heading, footer p, .secondary-card .label,
+  .resource-card .rtype, .action-list li::before{
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+
+  .top-progress{
+    position:fixed; top:0; left:0; right:0; height:2px; z-index:60;
+    background:transparent; pointer-events:none;
+  }
+  .top-progress-fill{
+    height:100%; width:0%; background:linear-gradient(90deg, var(--teal), var(--brass-light));
+    transition:width .4s var(--ease); box-shadow:0 0 10px rgba(204,154,58,0.5);
+  }
+
+  :focus-visible{
+    outline:2px solid var(--brass-light);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  .chart-grid{
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, black 40%, transparent 90%);
+    pointer-events:none;
+  }
+
+  @media (prefers-reduced-motion: no-preference){
+    .reveal{ opacity:0; transform:translateY(22px); transition:opacity .7s var(--ease), transform .7s var(--ease); }
+    .reveal.in-view{ opacity:1; transform:translateY(0); }
+    .reveal-stagger .reveal:nth-child(1){ transition-delay:.02s; }
+    .reveal-stagger .reveal:nth-child(2){ transition-delay:.09s; }
+    .reveal-stagger .reveal:nth-child(3){ transition-delay:.16s; }
+    .reveal-stagger .reveal:nth-child(4){ transition-delay:.23s; }
+  }
+
+  .wrap{ max-width:1120px; margin:0 auto; padding:0 32px; }
+  section{ position:relative; }
+
+  /* ---------- NAV ---------- */
+  header.site{
+    position:sticky; top:0; z-index:40;
+    background:rgba(13,18,21,0.72);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border-bottom:1px solid rgba(255,255,255,0.05);
+    box-shadow:var(--shadow-sm);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 32px;
+    max-width:1120px; margin:0 auto;
+  }
+  .brand{ display:flex; align-items:center; gap:10px; font-family:var(--serif); font-size:1.15rem; font-weight:600; letter-spacing:0.01em; }
+  .brand .mark{ width:25px; height:25px; filter:drop-shadow(0 0 6px rgba(204,154,58,0.35)); }
+  .navlinks{ display:flex; gap:30px; font-size:0.91rem; color:var(--paper-dim); }
+  .navlink{
+    all:unset; cursor:pointer; text-decoration:none; position:relative;
+    transition:color .2s ease; padding:4px 0; font-family:var(--sans); font-size:inherit; color:inherit;
+  }
+  .navlink::after{ content:""; position:absolute; left:0; right:100%; bottom:0; height:1px; background:var(--brass-light); transition:right .25s var(--ease); }
+  .navlink:hover{ color:var(--paper); }
+  .navlink:hover::after{ right:0; }
+  .nav-cta{
+    all:unset; cursor:pointer;
+    font-family:var(--mono); font-size:0.79rem; letter-spacing:0.03em; font-weight:500;
+    color:#1A1305; background:linear-gradient(155deg, var(--brass-light), var(--brass));
+    padding:10px 18px; border-radius:999px; text-decoration:none;
+    box-shadow:0 4px 16px -4px rgba(204,154,58,0.5), inset 0 1px 0 rgba(255,255,255,0.25);
+    transition: transform .2s var(--ease), box-shadow .2s var(--ease);
+  }
+  .nav-cta:hover{ transform:translateY(-1px); box-shadow:0 6px 20px -4px rgba(204,154,58,0.65), inset 0 1px 0 rgba(255,255,255,0.3); }
+  .nav-right{ display:flex; align-items:center; gap:14px; }
+  .nav-toggle{
+    display:none; flex-direction:column; justify-content:center; align-items:center; gap:5px;
+    width:38px; height:38px; border-radius:9px; border:1px solid var(--ink-4); background:rgba(255,255,255,0.02);
+    cursor:pointer; padding:0;
+  }
+  .nav-toggle span{ width:16px; height:1.5px; background:var(--paper-dim); transition:transform .25s var(--ease), opacity .2s ease; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(1){ transform:translateY(6.5px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] span:nth-child(2){ opacity:0; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(3){ transform:translateY(-6.5px) rotate(-45deg); }
+  .mobile-menu{
+    display:none; flex-direction:column; gap:2px; padding:10px 32px 20px;
+    max-height:0; overflow:hidden; transition:max-height .3s var(--ease);
+  }
+  .mobile-menu.open{ max-height:280px; }
+  .mobile-menu .navlink{
+    all:unset; cursor:pointer;
+    display:block; width:100%; box-sizing:border-box;
+    color:var(--paper-dim); text-decoration:none; font-size:0.95rem; padding:12px 0;
+    border-bottom:1px solid var(--ink-4); font-family:var(--sans);
+  }
+  .mobile-menu .btn-primary{ margin-top:16px; justify-content:center; width:100%; }
+  @media (max-width:720px){
+    .navlinks{ display:none; }
+    .nav-cta{ display:none; }
+    .nav-toggle{ display:flex; }
+    .mobile-menu{ display:flex; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    overflow:hidden;
+    padding:128px 32px 108px;
+    border-bottom:1px solid var(--ink-4);
+  }
+  .hero-inner{
+    max-width:1120px; margin:0 auto;
+    display:grid; grid-template-columns: 1.15fr 0.85fr; gap:56px; align-items:center;
+  }
+  .eyebrow{
+    font-family:var(--mono); font-size:0.75rem; letter-spacing:0.16em; text-transform:uppercase;
+    color:var(--teal); display:flex; align-items:center; gap:10px; margin-bottom:24px;
+    font-weight:500;
+  }
+  .eyebrow::before{ content:""; width:22px; height:1px; background:linear-gradient(90deg, var(--teal), transparent); display:inline-block; }
+  h1.headline{
+    font-family:var(--serif); font-weight:600;
+    font-size:clamp(2.7rem, 4.8vw, 4.3rem);
+    line-height:1.05; letter-spacing:-0.02em;
+    margin:0 0 26px;
+    text-wrap:balance;
+  }
+  h1.headline em{
+    font-style:italic; font-weight:500;
+    background:linear-gradient(100deg, var(--brass-light), var(--brass) 60%, var(--rose));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero p.lede{
+    font-size:1.15rem; color:var(--paper-dim); max-width:46ch; margin:0 0 40px;
+    line-height:1.65;
+  }
+  .hero-ctas{ display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  .btn-primary, .btn-ghost, .nav-cta{ position:relative; overflow:hidden; margin:0; appearance:none; -webkit-appearance:none; }
+  .ripple{
+    position:absolute; border-radius:50%; background:rgba(255,255,255,0.45);
+    transform:scale(0); pointer-events:none; animation:rippleAnim .6s ease-out forwards;
+  }
+  @keyframes rippleAnim{ to{ transform:scale(2.6); opacity:0; } }
+
+  .btn-primary{
+    font-family:var(--mono); font-size:0.86rem; letter-spacing:0.02em; font-weight:500;
+    background:linear-gradient(155deg, var(--brass-light), var(--brass)); color:#1A1305; border:none;
+    padding:16px 28px; border-radius:12px; cursor:pointer;
+    text-decoration:none; display:inline-flex; align-items:center; gap:10px;
+    box-shadow:0 8px 24px -8px rgba(204,154,58,0.5), inset 0 1px 0 rgba(255,255,255,0.25);
+    transition:transform .25s var(--ease), box-shadow .25s var(--ease);
+  }
+  .btn-primary span{ transition:transform .25s var(--ease); display:inline-block; }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 14px 32px -8px rgba(204,154,58,0.6), inset 0 1px 0 rgba(255,255,255,0.3); }
+  .btn-primary:hover span{ transform:translateX(3px); }
+  .btn-ghost{
+    font-family:var(--mono); font-size:0.86rem;
+    color:var(--paper-dim); background:rgba(255,255,255,0.02); border:1px solid var(--ink-4);
+    padding:15px 24px; border-radius:12px; cursor:pointer; text-decoration:none;
+    transition:border-color .2s ease, color .2s ease, background .2s ease;
+  }
+  .btn-ghost:hover{ border-color:var(--teal); color:var(--paper); background:rgba(87,153,154,0.08); }
+
+  /* ---------- STAT STRIP ---------- */
+  .stat-strip{ display:flex; gap:40px; margin-top:44px; flex-wrap:wrap; }
+  .stat-item{ display:flex; flex-direction:column; gap:4px; }
+  .stat-item .stat-num{
+    font-family:var(--serif); font-size:1.9rem; font-weight:600; color:var(--paper);
+    letter-spacing:-0.01em; font-variant-numeric:tabular-nums;
+  }
+  .stat-item .stat-num em{ font-style:normal; color:var(--brass-light); }
+  .stat-item .stat-label{ font-family:var(--mono); font-size:0.72rem; color:var(--paper-faint); letter-spacing:0.05em; text-transform:uppercase; }
+
+  /* ---------- CURSOR SPOTLIGHT ---------- */
+  .hero{ position:relative; }
+  .hero-spotlight{
+    position:absolute; inset:0; pointer-events:none; z-index:0;
+    background: radial-gradient(420px circle at var(--sx,50%) var(--sy,20%), rgba(87,153,154,0.10), transparent 65%);
+    opacity:0; transition:opacity .4s ease;
+  }
+  .hero:hover .hero-spotlight{ opacity:1; }
+  .hero-inner{ position:relative; z-index:1; }
+
+  /* ---------- TILT CARDS ---------- */
+  @media (hover:hover) and (prefers-reduced-motion: no-preference){
+    .tilt{ transform-style:preserve-3d; will-change:transform; transition:transform .12s linear, box-shadow .25s ease; }
+  }
+
+  .hero-chart{
+    position:relative; aspect-ratio:1/1; border-radius:50%;
+    filter:drop-shadow(0 30px 60px rgba(0,0,0,0.4));
+  }
+  .hero-chart .chart-grid{ mask-image:none; border-radius:50%; }
+  .compass-svg{ position:relative; z-index:1; }
+  @media (prefers-reduced-motion: no-preference){
+    .compass-ring{ animation: spin 90s linear infinite; transform-origin:200px 200px; }
+    .compass-ring.reverse{ animation-direction: reverse; animation-duration:130s; }
+  }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+
+  @media (max-width:880px){
+    .hero-inner{ grid-template-columns:1fr; }
+    .hero-chart{ max-width:280px; margin:0 auto; order:-1; }
+  }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section-head{ max-width:640px; margin-bottom:56px; }
+  .section-head .eyebrow{ margin-bottom:18px; }
+  .section-head h2{
+    font-family:var(--serif); font-weight:600; font-size:clamp(1.9rem,3vw,2.5rem);
+    margin:0 0 16px; letter-spacing:-0.015em; text-wrap:balance;
+  }
+  .section-head p{ color:var(--paper-dim); margin:0; font-size:1.04rem; line-height:1.65; }
+
+  /* ---------- HOW IT WORKS ---------- */
+  .how{ padding:112px 0; border-bottom:1px solid var(--ink-4); }
+  .how-steps{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+    background:var(--ink-4); border:1px solid var(--ink-4); border-radius:var(--radius); overflow:hidden;
+    box-shadow:var(--shadow-md);
+  }
+  .how-step{
+    background:linear-gradient(180deg, var(--ink-2), var(--ink-3));
+    padding:38px 32px;
+    transition:background .25s ease;
+  }
+  .how-step:hover{ background:linear-gradient(180deg, var(--ink-3), var(--ink-3)); }
+  .how-step .num{
+    font-family:var(--mono); color:var(--brass-light); font-size:0.8rem; letter-spacing:0.06em;
+    display:inline-flex; align-items:center; justify-content:center;
+    width:30px; height:30px; border-radius:50%; border:1px solid rgba(204,154,58,0.35);
+    background:rgba(204,154,58,0.06);
+  }
+  .how-step h3{ font-family:var(--serif); font-size:1.32rem; font-weight:600; margin:18px 0 10px; letter-spacing:-0.01em; }
+  .how-step p{ color:var(--paper-dim); font-size:0.96rem; margin:0; line-height:1.6; }
+  @media (max-width:760px){ .how-steps{ grid-template-columns:1fr; } }
+
+  /* ---------- PATHS PREVIEW ---------- */
+  .paths{ padding:112px 0; border-bottom:1px solid var(--ink-4); }
+
+  .path-controls{ display:flex; flex-direction:column; gap:18px; margin-bottom:28px; }
+  .path-search{
+    display:flex; align-items:center; gap:10px; max-width:360px;
+    background:var(--ink-2); border:1px solid var(--ink-4); border-radius:11px;
+    padding:11px 16px; transition:border-color .2s ease;
+  }
+  .path-search:focus-within{ border-color:var(--teal); }
+  .path-search svg{ width:16px; height:16px; color:var(--paper-faint); flex:0 0 auto; }
+  .path-search input{
+    all:unset; flex:1; font-family:var(--sans); font-size:0.92rem; color:var(--paper);
+  }
+  .path-search input::placeholder{ color:var(--paper-faint); }
+  .path-tabs{ display:flex; flex-wrap:wrap; gap:8px; }
+  .path-tab{
+    all:unset; cursor:pointer; box-sizing:border-box;
+    font-family:var(--mono); font-size:0.76rem; letter-spacing:0.02em;
+    padding:8px 14px; border-radius:999px; border:1px solid var(--ink-4);
+    color:var(--paper-dim); transition:border-color .2s ease, color .2s ease, background .2s ease;
+    display:inline-flex; align-items:center; gap:7px;
+  }
+  .path-tab .dot{ width:7px; height:7px; border-radius:50%; background:var(--cat-color, var(--paper-faint)); }
+  .path-tab:hover{ border-color:var(--ink-5); color:var(--paper); }
+  .path-tab.active{ border-color:var(--cat-color, var(--brass)); color:var(--paper); background:rgba(255,255,255,0.03); }
+  .path-empty{ font-family:var(--mono); font-size:0.85rem; color:var(--paper-faint); padding:32px 0; text-align:center; }
+
+  .path-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  .path-card{
+    border:1px solid var(--ink-4); background:linear-gradient(165deg, var(--ink-3), var(--ink-2));
+    border-radius:14px; padding:24px 22px; text-align:left;
+    box-shadow:var(--shadow-sm); border-top:2px solid var(--cat-color, var(--ink-4));
+    transition:border-color .25s var(--ease), transform .25s var(--ease), box-shadow .25s var(--ease);
+  }
+  .path-card:hover{ border-color:rgba(204,154,58,0.4); border-top-color:var(--cat-color, var(--brass)); box-shadow:var(--shadow-md); transform:translateY(-4px); }
+  .path-card .tag{
+    width:34px; height:34px; border-radius:9px; border:1px solid var(--ink-4);
+    background:rgba(255,255,255,0.02); color:var(--cat-color, var(--brass-light));
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:18px;
+  }
+  .path-card .tag svg{ width:18px; height:18px; }
+  .path-card .cat-label{
+    font-family:var(--mono); font-size:0.66rem; letter-spacing:0.05em; text-transform:uppercase;
+    color:var(--cat-color, var(--paper-faint)); margin-bottom:6px; display:block;
+  }
+  .path-card h4{ font-family:var(--serif); font-size:1.06rem; margin:0 0 7px; font-weight:600; letter-spacing:-0.005em; }
+  .path-card p{ font-size:0.87rem; color:var(--paper-dim); margin:0; line-height:1.55; }
+  @media (max-width:900px){ .path-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:520px){ .path-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- QUIZ ---------- */
+  .quiz-section{ padding:112px 0 128px; border-bottom:1px solid var(--ink-4); display:none; }
+  .quiz-section.active{ display:block; }
+  .quiz-card{
+    max-width:720px; margin:0 auto;
+    background:linear-gradient(180deg, var(--ink-3), var(--ink-2));
+    border:1px solid var(--ink-4);
+    border-radius:22px; padding:50px 48px; position:relative;
+    box-shadow:var(--shadow-lg);
+  }
+  .quiz-card::before{
+    content:""; position:absolute; inset:0; border-radius:22px; padding:1px;
+    background:linear-gradient(160deg, rgba(255,255,255,0.08), transparent 40%);
+    -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none;
+  }
+  .route-trail{ display:flex; align-items:center; margin-bottom:46px; padding:14px 4px; width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .wp{ display:flex; flex-direction:column; align-items:center; gap:6px; flex:0 0 auto; }
+  .wp-dot{
+    all:unset; box-sizing:border-box;
+    width:10px; height:10px; border-radius:50%; border:2px solid var(--ink-5);
+    background:var(--ink); transition:all .35s var(--ease), transform .15s ease; position:relative;
+  }
+  button.wp-dot{ cursor:pointer; }
+  button.wp-dot:hover{ transform:scale(1.35); }
+  button.wp-dot:focus-visible{ outline:2px solid var(--brass-light); outline-offset:3px; }
+  .wp-dot.done{ background:var(--brass); border-color:var(--brass); box-shadow:0 0 0 4px rgba(204,154,58,0.16), 0 0 12px rgba(204,154,58,0.3); }
+  .wp-dot.current{ border-color:var(--teal); box-shadow:0 0 0 4px rgba(87,153,154,0.2); transform:scale(1.15); }
+  .wp-seg{ flex:1 1 auto; min-width:3px; height:1px; background:var(--ink-5); position:relative; top:-8px; margin:0 -1px; }
+  .wp-seg.done{ background:var(--brass); opacity:0.6; }
+  @media (max-width:600px){
+    .quiz-card{ padding:36px 20px; }
+    .wp-dot{ width:6px; height:6px; border-width:1.5px; }
+    .wp-dot.done{ box-shadow:0 0 0 3px rgba(204,154,58,0.16), 0 0 7px rgba(204,154,58,0.3); }
+    .wp-dot.current{ box-shadow:0 0 0 3px rgba(87,153,154,0.2); }
+    .wp-seg{ min-width:1px; top:-6px; }
+    .route-trail{ padding:10px 3px; margin-bottom:32px; }
+    .wrap{ padding:0 20px; }
+  }
+
+  .q-eyebrow{ font-family:var(--mono); font-size:0.76rem; color:var(--teal); letter-spacing:0.09em; margin-bottom:18px; font-weight:500; }
+  .q-prompt{ font-family:var(--serif); font-size:clamp(1.45rem,2.6vw,1.85rem); font-weight:600; margin:0 0 36px; line-height:1.32; letter-spacing:-0.01em; text-wrap:balance; }
+  .q-panel{ transition:opacity .28s var(--ease), transform .28s var(--ease); }
+  @media (prefers-reduced-motion: reduce){ .q-panel{ transition:none; } }
+  .q-panel.q-exit-left{ opacity:0; transform:translateX(-18px); }
+  .q-panel.q-exit-right{ opacity:0; transform:translateX(18px); }
+  .q-panel.q-enter-from-right{ opacity:0; transform:translateX(18px); }
+  .q-panel.q-enter-from-left{ opacity:0; transform:translateX(-18px); }
+  .options{ display:flex; flex-direction:column; gap:12px; }
+  .option{
+    text-align:left; width:100%; background:rgba(13,18,21,0.5); border:1px solid var(--ink-4);
+    color:var(--paper); padding:19px 22px; border-radius:13px; font-size:1rem; font-family:var(--sans);
+    cursor:pointer; display:flex; align-items:center; gap:16px;
+    transition:border-color .2s var(--ease), background .2s var(--ease), transform .15s var(--ease), box-shadow .2s var(--ease);
+  }
+  .option:hover{ border-color:var(--teal-dim); background:var(--ink-3); transform:translateX(2px); }
+  .option:active{ transform:scale(0.995); }
+  .option.selected{ border-color:var(--brass); background:rgba(204,154,58,0.09); box-shadow:0 4px 16px -6px rgba(204,154,58,0.3); }
+  .option .radio{
+    width:18px; height:18px; border-radius:50%; border:1.5px solid var(--ink-5); flex:0 0 auto;
+    display:flex; align-items:center; justify-content:center; transition:border-color .2s ease;
+  }
+  .option.selected .radio{ border-color:var(--brass); }
+  .option.selected .radio::after{ content:""; width:9px; height:9px; border-radius:50%; background:var(--brass); }
+
+  .quiz-nav{ display:flex; align-items:center; margin-top:40px; gap:12px; }
+  .quiz-nav .back-slot{ flex:1 1 0; min-width:0; display:flex; justify-content:flex-start; }
+  .quiz-nav .hint{
+    font-family:var(--mono); font-size:0.76rem; color:var(--paper-faint);
+    flex:1 1 0; text-align:center; white-space:nowrap;
+  }
+  .quiz-nav .hint-spacer{ flex:1 1 0; min-width:0; }
+  @media (max-width:420px){ .quiz-nav .hint{ font-size:0.66rem; white-space:normal; } }
+
+  /* ---------- RESULTS ---------- */
+  .results-section{ padding:112px 0 128px; display:none; }
+  .results-section.active{ display:block; }
+  .result-card{
+    max-width:820px; margin:0 auto 24px;
+    background:linear-gradient(180deg, var(--ink-3), var(--ink-2));
+    border:1px solid var(--ink-4);
+    border-radius:22px; padding:56px;
+    box-shadow:var(--shadow-lg);
+    position:relative; overflow:hidden;
+  }
+  .result-card::before{
+    content:""; position:absolute; top:-40%; right:-20%; width:60%; height:80%;
+    background:radial-gradient(closest-side, rgba(204,154,58,0.08), transparent 70%);
+    pointer-events:none;
+  }
+  .result-toolbar{ display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:20px; }
+  .result-eyebrow{ font-family:var(--mono); font-size:0.76rem; color:var(--teal); letter-spacing:0.11em; margin:0; display:flex; align-items:center; gap:10px; text-transform:uppercase; font-weight:500; }
+  .result-eyebrow .dot{ width:6px; height:6px; border-radius:50%; background:var(--brass); box-shadow:0 0 8px rgba(204,154,58,0.6); }
+  .print-btn{
+    all:unset; cursor:pointer; display:inline-flex; align-items:center; gap:7px;
+    font-family:var(--mono); font-size:0.74rem; color:var(--paper-faint);
+    border:1px solid var(--ink-4); border-radius:9px; padding:7px 12px;
+    transition:border-color .2s ease, color .2s ease;
+  }
+  .print-btn svg{ width:14px; height:14px; }
+  .print-btn:hover{ border-color:var(--teal); color:var(--paper); }
+  .result-compass{ width:20px; height:20px; flex:0 0 auto; }
+  .result-compass .needle{ transform-origin:12px 12px; transition:transform 1.1s cubic-bezier(.34,1.56,.64,1); }
+  .result-title{ font-family:var(--serif); font-size:clamp(2.1rem,4vw,2.8rem); font-weight:700; margin:0 0 16px; letter-spacing:-0.015em; text-wrap:balance; }
+  .result-tagline{ color:var(--paper-dim); font-size:1.1rem; max-width:56ch; margin:0 0 34px; line-height:1.6; }
+
+  .confidence{ margin-bottom:32px; }
+  .confidence .cf-top{ display:flex; justify-content:space-between; font-family:var(--mono); font-size:0.76rem; color:var(--paper-faint); margin-bottom:9px; }
+  .cf-bar{ height:6px; border-radius:999px; background:var(--ink); overflow:hidden; box-shadow:inset 0 1px 2px rgba(0,0,0,0.4); }
+  .cf-fill{ height:100%; background:linear-gradient(90deg, var(--teal), var(--brass)); border-radius:999px; transition:width 1.1s var(--ease); box-shadow:0 0 12px rgba(204,154,58,0.4); }
+
+  .first-move{
+    background:rgba(204,154,58,0.08); border:1px solid rgba(204,154,58,0.3); border-radius:14px;
+    padding:20px 22px; margin-bottom:36px;
+  }
+  .first-move-label{
+    font-family:var(--mono); font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--brass-light); font-weight:600;
+  }
+  .first-move p{ margin:8px 0 0; font-size:1rem; color:var(--paper); line-height:1.55; }
+
+  .why-list{ list-style:none; margin:0 0 8px; padding:0; display:grid; gap:13px; }
+  .why-list li{ display:flex; gap:13px; font-size:0.99rem; color:var(--paper); line-height:1.55; }
+  .why-list li::before{ content:"—"; color:var(--brass); flex:0 0 auto; }
+
+  .block-heading{
+    font-family:var(--mono); font-size:0.78rem; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--paper-faint); margin:46px 0 22px; display:flex; align-items:center; gap:12px; font-weight:500;
+  }
+  .block-heading::after{ content:""; flex:1; height:1px; background:linear-gradient(90deg, var(--ink-4), transparent); }
+
+  .action-list{ list-style:none; margin:0; padding:0; counter-reset:action; display:grid; gap:14px; }
+  .action-list li{
+    counter-increment:action; display:grid; grid-template-columns:auto 1fr; gap:18px;
+    padding:19px 22px; background:rgba(13,18,21,0.55); border:1px solid var(--ink-4); border-radius:13px;
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .action-list li:hover{ border-color:var(--ink-5); transform:translateX(2px); }
+  .action-list li::before{
+    content: counter(action, decimal-leading-zero);
+    font-family:var(--mono); color:var(--brass-light); font-size:0.85rem; padding-top:2px; font-weight:500;
+  }
+  .action-list li p{ margin:0; font-size:0.98rem; color:var(--paper); line-height:1.55; }
+
+  .resource-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+  .resource-card{
+    display:flex; flex-direction:column; gap:6px; padding:17px 19px; background:rgba(13,18,21,0.55);
+    border:1px solid var(--ink-4); border-radius:13px; text-decoration:none; color:var(--paper);
+    transition:border-color .2s var(--ease), transform .2s var(--ease), box-shadow .2s var(--ease);
+  }
+  .resource-card:hover{ border-color:var(--brass); box-shadow:0 10px 24px -10px rgba(204,154,58,0.35); transform:translateY(-3px); }
+  .resource-card .rtype{ font-family:var(--mono); font-size:0.68rem; letter-spacing:0.07em; text-transform:uppercase; color:var(--teal); font-weight:500; }
+  .resource-card .rname{ font-size:0.97rem; font-weight:600; }
+  .resource-card .rdesc{ font-size:0.84rem; color:var(--paper-dim); line-height:1.5; }
+  @media (max-width:640px){ .resource-grid{ grid-template-columns:1fr; } .result-card{ padding:36px 26px; } }
+
+  .also-strong{ max-width:820px; margin:0 auto; }
+  .also-strong .label{
+    font-family:var(--mono); font-size:0.72rem; color:var(--paper-faint); letter-spacing:0.07em;
+    text-transform:uppercase; margin:0 0 14px;
+  }
+  .match-strip{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+  .match-card{
+    all:unset; cursor:pointer; box-sizing:border-box; display:block;
+    background:var(--ink-2); border:1px dashed var(--ink-5); border-radius:16px;
+    padding:20px 22px; transition:border-color .2s ease, background .2s ease;
+  }
+  .match-card:hover{ border-color:var(--teal-dim); border-style:solid; background:var(--ink-3); }
+  .match-card .m-pct{ display:block; font-family:var(--mono); font-size:0.72rem; color:var(--paper-faint); margin-bottom:8px; }
+  .match-card .m-name{ display:block; font-family:var(--serif); font-size:1.1rem; font-weight:600; color:var(--paper); line-height:1.35; }
+  .match-card .m-cta{ font-family:var(--mono); font-size:0.76rem; color:var(--brass-light); margin-top:10px; display:block; }
+  @media (max-width:640px){ .match-strip{ grid-template-columns:1fr; } }
+
+  .results-footer{ max-width:820px; margin:36px auto 0; display:flex; justify-content:center; }
+
+  /* ---------- FOOTER ---------- */
+  footer{ padding:0; text-align:center; border-top:1px solid var(--ink-4); position:relative; }
+  footer::before{
+    content:""; position:absolute; top:-1px; left:50%; transform:translateX(-50%);
+    width:120px; height:1px; background:linear-gradient(90deg, transparent, var(--brass-light), transparent);
+  }
+  .footer-inner{ padding:52px 32px 48px; display:flex; flex-direction:column; align-items:center; gap:14px; }
+  .footer-brand{ display:flex; align-items:center; gap:8px; font-family:var(--serif); font-weight:600; font-size:1rem; color:var(--paper-dim); }
+  footer p{ font-family:var(--mono); font-size:0.78rem; color:var(--paper-faint); margin:0; letter-spacing:0.02em; }
+  .footer-top{
+    all:unset; cursor:pointer;
+    font-family:var(--mono); font-size:0.76rem; color:var(--teal); text-decoration:none;
+    margin-top:6px; transition:color .2s ease;
+  }
+  .footer-top:hover{ color:var(--brass-light); }
+
+  .visually-hidden{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+
+  .skip-link{
+    all:unset; cursor:pointer; box-sizing:border-box;
+    position:fixed; top:-60px; left:16px; z-index:100;
+    background:var(--brass); color:#1A1305; font-family:var(--mono); font-size:0.85rem; font-weight:600;
+    padding:12px 20px; border-radius:10px; transition:top .2s var(--ease);
+  }
+  .skip-link:focus-visible{ top:16px; outline:2px solid var(--paper); outline-offset:2px; }
+  .hero:focus-visible{ outline:none; }
+
+  /* ---------- PRINT ---------- */
+  @media print{
+    body{ background:#fff; color:#111; }
+    .chart-grid, .hero-spotlight, .top-progress, header.site, .skip-link,
+    .hero, .how, .paths, .quiz-section, footer,
+    #printHide, #printHide2, .print-btn, .result-toolbar .print-btn{ display:none !important; }
+    .results-section{ padding:0; display:block !important; }
+    .result-card{
+      box-shadow:none; border:1px solid #ccc; background:#fff; color:#111;
+      max-width:100%; border-radius:0; padding:24px;
+    }
+    .result-card::before{ display:none; }
+    .result-title, .q-prompt, .why-list li, .action-list li p, .resource-card .rname{ color:#111; }
+    .result-tagline, .resource-card .rdesc, .cf-top{ color:#444; }
+    .action-list li, .resource-card, .first-move{ background:#f6f6f6; border-color:#ddd; }
+    .resource-card{ break-inside:avoid; }
+    .action-list li{ break-inside:avoid; }
+    a::after{ content:" (" attr(href) ")"; font-size:0.8em; color:#666; }
+  }
+</style>
+</head>
+<body>
+
+<button type="button" class="skip-link" data-scroll="#main">Skip to main content</button>
+<div id="liveRegion" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+<div class="top-progress" id="topProgress" aria-hidden="true"><div class="top-progress-fill" id="topProgressFill"></div></div>
+
+<header class="site">
+  <div class="nav-inner">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="11.5" stroke="#CC9A3A" stroke-width="1.4"/><path d="M13 5 L15.4 11.4 L21 13 L15.4 14.6 L13 21 L10.6 14.6 L5 13 L10.6 11.4 Z" fill="#CC9A3A"/></svg>
+      Waypoint
+    </div>
+    <nav class="navlinks">
+      <button type="button" class="navlink" data-scroll="#how">How it works</button>
+      <button type="button" class="navlink" data-scroll="#paths">Career paths</button>
+    </nav>
+    <div class="nav-right">
+      <button type="button" class="nav-cta" id="navStart">Start →</button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <button type="button" class="navlink" data-scroll="#how">How it works</button>
+    <button type="button" class="navlink" data-scroll="#paths">Career paths</button>
+    <button type="button" class="btn-primary" id="mobileStart"><span>Start the assessment →</span></button>
+  </div>
+</header>
+
+<section class="hero" id="main" tabindex="-1">
+  <div class="chart-grid"></div>
+  <div class="hero-spotlight" id="heroSpotlight"></div>
+  <div class="hero-inner">
+    <div class="reveal-stagger">
+      <p class="eyebrow reveal">Career direction, mapped</p>
+      <h1 class="headline reveal">Stop guessing<br>which career<br><em>actually fits.</em></h1>
+      <p class="lede reveal">Answer thirty-two short questions about how you think and work. You'll get a specific career match out of fifty paths, a real reason it fits, and the exact projects and resources to start moving toward it this week.</p>
+      <div class="hero-ctas reveal">
+        <button type="button" class="btn-primary" id="heroStart"><span>Start the assessment →</span></button>
+        <button type="button" class="btn-ghost" data-scroll="#how">How it works</button>
+      </div>
+      <div class="stat-strip reveal">
+        <div class="stat-item"><span class="stat-num" data-count="32">0</span><span class="stat-label">Questions</span></div>
+        <div class="stat-item"><span class="stat-num" data-count="50">0</span><span class="stat-label">Career paths</span></div>
+        <div class="stat-item"><span class="stat-num"><em data-count="100">0</em>%</span><span class="stat-label">Private, stays in your browser</span></div>
+      </div>
+    </div>
+    <div class="hero-chart reveal" style="transition-delay:.3s" aria-hidden="true">
+      <div class="chart-grid"></div>
+      <svg class="compass-svg" viewBox="0 0 400 400" width="100%" height="100%">
+        <defs>
+          <radialGradient id="needleGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#E8BD63" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#E8BD63" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="200" cy="200" r="90" fill="url(#needleGlow)"/>
+        <g class="compass-ring">
+          <circle cx="200" cy="200" r="150" stroke="#375F60" stroke-width="1" fill="none" opacity="0.6"/>
+          <circle cx="200" cy="200" r="150" stroke="#CC9A3A" stroke-width="1.4" stroke-dasharray="2 10" fill="none"/>
+        </g>
+        <g class="compass-ring reverse">
+          <circle cx="200" cy="200" r="105" stroke="#2A363D" stroke-width="1" fill="none"/>
+        </g>
+        <line x1="200" y1="30" x2="200" y2="55" stroke="#4F8B8C" stroke-width="1.5"/>
+        <line x1="200" y1="345" x2="200" y2="370" stroke="#4F8B8C" stroke-width="1.5"/>
+        <line x1="30" y1="200" x2="55" y2="200" stroke="#4F8B8C" stroke-width="1.5"/>
+        <line x1="345" y1="200" x2="370" y2="200" stroke="#4F8B8C" stroke-width="1.5"/>
+        <path d="M200 130 L222 200 L200 270 L178 200 Z" fill="#ECE6D6" opacity="0.92"/>
+        <path d="M200 130 L222 200 L200 200 Z" fill="#CC9A3A"/>
+        <path d="M200 270 L178 200 L200 200 Z" fill="#CC9A3A"/>
+        <circle cx="200" cy="200" r="5" fill="#10161A" stroke="#CC9A3A" stroke-width="1.5"/>
+      </svg>
+    </div>
+
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">The process</p>
+      <h2>Three legs, one destination</h2>
+      <p>No sign-up, no lengthy personality test. Just a focused read on how you like to work.</p>
+    </div>
+    <div class="how-steps reveal-stagger">
+      <div class="how-step reveal tilt">
+        <span class="num">01</span>
+        <h3>Answer thirty-two questions</h3>
+        <p>About the problems, environments, and wins that actually energize you — not what sounds impressive on paper.</p>
+      </div>
+      <div class="how-step reveal tilt">
+        <span class="num">02</span>
+        <h3>Get your match</h3>
+        <p>A specific career path, scored against forty-nine others, with the reasoning behind why it fits how you think.</p>
+      </div>
+      <div class="how-step reveal tilt">
+        <span class="num">03</span>
+        <h3>Start the plan</h3>
+        <p>A short list of real projects and vetted resources to build proof of skill in that direction, starting now.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="paths" id="paths">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Fifty paths</p>
+      <h2>What the assessment can point you toward</h2>
+      <p>Across engineering, business, science, medicine, law, and craft — each with its own action plan and resource set.</p>
+    </div>
+    <div class="path-controls">
+      <div class="path-search">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M17 17l-4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <input type="text" id="pathSearch" placeholder="Search career paths…" aria-label="Search career paths">
+      </div>
+      <div class="path-tabs" id="pathTabs" role="tablist" aria-label="Filter by category"></div>
+    </div>
+    <p class="path-empty" id="pathEmpty" hidden>No paths match your search — try a different word or category.</p>
+    <div class="path-grid" id="pathGrid"></div>
+  </div>
+</section>
+
+<section class="quiz-section" id="quiz">
+  <div class="wrap">
+    <div class="quiz-card">
+      <div class="route-trail" id="routeTrail"></div>
+      <div class="q-panel" id="qPanel">
+        <p class="q-eyebrow" id="qEyebrow">Question 1 of 32</p>
+        <h3 class="q-prompt" id="qPrompt"></h3>
+        <div class="options" id="qOptions"></div>
+      </div>
+      <div class="quiz-nav">
+        <div class="back-slot"><button class="btn-ghost" id="backBtn" type="button">← Back</button></div>
+        <span class="hint" id="quizHint">Select an answer to continue</span>
+        <div class="hint-spacer" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="results-section" id="results">
+  <div class="wrap">
+    <div class="result-card" id="resultCard">
+      <div class="result-toolbar">
+        <p class="result-eyebrow">
+          <svg class="result-compass" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" stroke="#375F60" stroke-width="1.2"/>
+            <g class="needle" id="resultNeedle">
+              <path d="M12 4 L14 12 L12 20 L10 12 Z" fill="#CC9A3A"/>
+            </g>
+          </svg>
+          Your primary match
+        </p>
+        <button type="button" class="print-btn" id="printBtn">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 8V4h10v4M5 14h10v3H5v-3ZM3 8h14a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-2M5 14H3a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Save / print
+        </button>
+      </div>
+      <h2 class="result-title" id="resTitle"></h2>
+      <p class="result-tagline" id="resTagline"></p>
+
+      <div class="confidence">
+        <div class="cf-top"><span>Route confidence</span><span id="cfPercent">—</span></div>
+        <div class="cf-bar"><div class="cf-fill" id="cfFill" style="width:0%"></div></div>
+      </div>
+
+      <div class="first-move" id="firstMove">
+        <span class="first-move-label">Start this week</span>
+        <p id="firstMoveText"></p>
+      </div>
+
+      <div class="block-heading">Why this fits you</div>
+      <ul class="why-list" id="resWhy"></ul>
+
+      <div class="block-heading">Your full action plan</div>
+      <ol class="action-list" id="resActions"></ol>
+
+      <div class="block-heading">Resources worth your time</div>
+      <div class="resource-grid" id="resResources"></div>
+    </div>
+
+    <div class="also-strong" id="printHide">
+      <p class="label">Other strong matches</p>
+      <div class="match-strip" id="matchStrip"></div>
+    </div>
+
+    <div class="results-footer" id="printHide2">
+      <button class="btn-ghost" id="retakeBtn" type="button">Retake the assessment</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <svg class="mark" viewBox="0 0 26 26" fill="none" width="18" height="18"><circle cx="13" cy="13" r="11.5" stroke="#CC9A3A" stroke-width="1.4"/><path d="M13 5 L15.4 11.4 L21 13 L15.4 14.6 L13 21 L10.6 14.6 L5 13 L10.6 11.4 Z" fill="#CC9A3A"/></svg>
+      <span>Waypoint</span>
+    </div>
+    <p>A self-contained career compass. No data leaves your browser.</p>
+    <button type="button" class="footer-top" data-scroll="#top">Back to top ↑</button>
+  </div>
+</footer>
+
+<script>
+(function(){
+
+  const careers = {
+    swe: {
+      name:"Software Engineer", code:"SW",
+      category:"tech",
+      short:"You build the systems other people rely on.",
+      tagline:"You think in logic and structure, and you'd rather build the tool than talk about building it.",
+      why:[
+        "You're drawn to problems with a clear, verifiable answer — code either works or it doesn't, and you like that honesty.",
+        "You get satisfaction from making something functional with your own hands, not just planning it.",
+        "You lean toward depth over breadth: mastering a system beats skimming ten of them."
+      ],
+      actions:[
+        "Build two or three substantial projects — not tutorials — and publish them on GitHub with a clear README and tests.",
+        "Pick one open-source project you actually use and land a merged pull request, even a small one.",
+        "Build a full-stack app with a real database, authentication, and a deployed URL you can share.",
+        "Work through data structures and algorithms consistently for a few months, not in a single cram session.",
+        "Apply for a technical internship or co-op — nothing teaches production code like being on a real team."
+      ],
+      resources:[
+        {name:"CS50", url:"https://cs50.harvard.edu/", type:"Course", desc:"Harvard's rigorous intro to computer science, free and self-paced."},
+        {name:"The Odin Project", url:"https://www.theodinproject.com/", type:"Curriculum", desc:"A free, project-based path to full-stack web development."},
+        {name:"LeetCode", url:"https://leetcode.com/", type:"Practice", desc:"The standard for technical interview preparation."},
+        {name:"roadmap.sh", url:"https://roadmap.sh/", type:"Guide", desc:"Visual, opinionated roadmaps for every engineering track."}
+      ]
+    },
+    data: {
+      name:"Data Scientist / ML Engineer", code:"DS",
+      category:"tech",
+      short:"You find the signal other people miss in the noise.",
+      tagline:"You'd rather let the data settle an argument than rely on a gut feeling.",
+      why:[
+        "You default to asking 'what does the data actually say' before forming an opinion.",
+        "You enjoy the full loop — cleaning messy data, modeling it, and explaining what it means.",
+        "Ambiguity doesn't bother you; you're comfortable being wrong on the way to being right."
+      ],
+      actions:[
+        "Take one dataset from raw to finished: clean it, model it, visualize it, and write up what you found.",
+        "Enter a beginner-friendly Kaggle competition and read the top public notebooks afterward.",
+        "Learn SQL properly — it matters as much as your modeling library of choice.",
+        "Build and deploy one small ML-powered demo people can actually interact with.",
+        "Get the statistics fundamentals solid: distributions, hypothesis testing, and regression before anything fancier."
+      ],
+      resources:[
+        {name:"Kaggle", url:"https://www.kaggle.com/", type:"Practice", desc:"Real datasets, competitions, and a huge library of public notebooks."},
+        {name:"fast.ai", url:"https://www.fast.ai/", type:"Course", desc:"A practical, code-first route into deep learning."},
+        {name:"StatQuest", url:"https://www.youtube.com/user/joshstarmer", type:"Video series", desc:"The clearest explanations of statistics and ML concepts on YouTube."},
+        {name:"Machine Learning Specialization", url:"https://www.coursera.org/specializations/machine-learning-introduction", type:"Course", desc:"Andrew Ng's foundational, widely-recommended ML course."}
+      ]
+    },
+    pm: {
+      name:"Product Manager", code:"PM",
+      category:"business",
+      short:"You turn a messy problem into a plan people can rally behind.",
+      tagline:"You're the one who asks 'what are we actually trying to solve' before anyone writes a line of code.",
+      why:[
+        "You naturally gravitate toward keeping a group aligned on priorities, not just doing your own slice of the work.",
+        "You're as interested in why users behave a certain way as you are in the solution itself.",
+        "You're comfortable being the person who says no to good ideas in favor of the right one."
+      ],
+      actions:[
+        "Write a full PRD for a product you wish existed, including scope, tradeoffs, and success metrics.",
+        "Run five informational interviews with working PMs and ask what surprised them most about the job.",
+        "Enter a product case study competition or complete mock cases to build interview reps.",
+        "Build or ship something small yourself — even scrappy — to understand engineering tradeoffs firsthand.",
+        "Apply for an APM or product internship; almost nothing else substitutes for real user feedback."
+      ],
+      resources:[
+        {name:"Exponent", url:"https://www.tryexponent.com/", type:"Community", desc:"PM interview prep, courses, and mock interviews."},
+        {name:"Lenny's Newsletter", url:"https://www.lennysnewsletter.com/", type:"Newsletter", desc:"One of the most respected ongoing reads in product management."},
+        {name:"Reforge", url:"https://www.reforge.com/", type:"Courses", desc:"Practitioner-taught programs on product and growth."},
+        {name:"Product School", url:"https://productschool.com/", type:"Community", desc:"Events, certifications, and a large PM community."}
+      ]
+    },
+    design: {
+      name:"Product / UX Designer", code:"UX",
+      category:"creative",
+      short:"You notice friction other people just tolerate.",
+      tagline:"You can't leave a clunky interface alone — you're already redesigning it in your head.",
+      why:[
+        "You care as much about how something feels to use as whether it technically works.",
+        "You think visually first, and you're comfortable sketching or prototyping before you can fully explain an idea.",
+        "You want your work judged by whether it made someone's life easier, not just whether it shipped."
+      ],
+      actions:[
+        "Build a portfolio around three to four real case studies, showing your process, not just final screens.",
+        "Pick an app you use daily and redesign one flow as a practice project — then justify every decision.",
+        "Get deep in Figma: components, auto layout, and prototyping, not just the basics.",
+        "Get your work critiqued by other designers rather than only friends and family.",
+        "Apply for a UX internship or bootcamp that puts you in front of real user research."
+      ],
+      resources:[
+        {name:"Google UX Design Certificate", url:"https://www.coursera.org/professional-certificates/google-ux-design", type:"Course", desc:"A structured, beginner-friendly path into UX practice."},
+        {name:"ADPList", url:"https://adplist.org/", type:"Mentorship", desc:"Free mentorship sessions with practicing designers."},
+        {name:"Nielsen Norman Group", url:"https://www.nngroup.com/", type:"Research", desc:"The most cited source for UX research and usability principles."},
+        {name:"Dribbble", url:"https://dribbble.com/", type:"Inspiration", desc:"A large gallery of design work to study and get inspired by."}
+      ]
+    },
+    hw: {
+      name:"Mechanical / Hardware Engineer", code:"ME",
+      category:"tech",
+      short:"You want to hold what you built.",
+      tagline:"Code that only lives on a screen doesn't scratch the itch the way a physical part does.",
+      why:[
+        "You're drawn to problems with physical constraints — tolerances, materials, forces — not just abstract logic.",
+        "You like the discipline of a structured, technically specialized environment.",
+        "There's a specific satisfaction for you in seeing something you designed actually function in the real world."
+      ],
+      actions:[
+        "Join a project team — FSAE, robotics, rocketry, or similar — where you own a real subsystem end to end.",
+        "Build a CAD portfolio with three to five detailed projects showing modeling and drafting standards.",
+        "Pursue a SolidWorks (CSWA) or equivalent CAD certification to formalize your skills on paper.",
+        "Get hands-on time in a machine shop: manual mill, lathe, and at least basic CNC or 3D printing workflows.",
+        "Apply for hands-on internships in manufacturing, aerospace, or automotive rather than purely design-office roles."
+      ],
+      resources:[
+        {name:"GrabCAD", url:"https://grabcad.com/", type:"Community", desc:"A huge library of CAD models and an active engineering community."},
+        {name:"CSWA Certification", url:"https://www.solidworks.com/certification", type:"Certification", desc:"An industry-recognized SolidWorks credential worth having on a resume."},
+        {name:"SAE International", url:"https://www.sae.org/", type:"Organization", desc:"Standards, student competitions, and resources across mobility engineering."},
+        {name:"Practical Engineering", url:"https://www.youtube.com/c/PracticalEngineeringChannel", type:"Video series", desc:"Clear, real-world explanations of engineering principles."}
+      ]
+    },
+    civil: {
+      name:"Civil / Structural Engineer", code:"CV",
+      category:"tech",
+      short:"You want the built world to actually hold up.",
+      tagline:"You think about load paths and long-term durability before you think about how something looks.",
+      why:[
+        "You're drawn to problems with hard physical constraints — loads, materials, codes — not just abstract logic.",
+        "You want your work to still be standing decades from now, not just launched and iterated on.",
+        "You like structured, standards-driven environments where a mistake has real consequences."
+      ],
+      actions:[
+        "Take on a structural design project — a bridge, a frame, a small structure — using real load calculations, not just a rendering.",
+        "Learn a tool used in practice, like AutoCAD, Revit, or a basic finite element package, and build a portfolio piece.",
+        "Start preparing for the FE exam early — most civil careers run through this licensure track.",
+        "Get site experience: shadow a construction project or intern with a contractor to see design meet reality.",
+        "Join a student chapter like ASCE and compete in a design competition such as concrete canoe or steel bridge."
+      ],
+      resources:[
+        {name:"ASCE", url:"https://www.asce.org/", type:"Organization", desc:"Standards, student chapters, and career resources for civil engineers."},
+        {name:"NCEES FE Exam", url:"https://ncees.org/", type:"Certification", desc:"The official body for the Fundamentals of Engineering exam most civil careers require."},
+        {name:"Autodesk Certification", url:"https://www.autodesk.com/certification", type:"Tool", desc:"Industry-standard design software (Civil 3D, Revit) worth getting fluent in early."},
+        {name:"Practical Engineering", url:"https://www.youtube.com/c/PracticalEngineeringChannel", type:"Video series", desc:"Clear explanations of civil and structural engineering concepts."}
+      ]
+    },
+    founder: {
+      name:"Founder / Entrepreneur", code:"FD",
+      category:"business",
+      short:"You'd rather build the whole thing than one piece of it.",
+      tagline:"You keep noticing problems worth solving — and you're impatient to just go try.",
+      why:[
+        "You're energized by ambiguity and a fast-moving environment more than by structure and process.",
+        "You want to own the whole outcome, not just your slice of a larger org.",
+        "You're comfortable pitching an idea and adjusting fast based on how people actually react."
+      ],
+      actions:[
+        "Ship a real MVP in a weekend or a month — the goal is learning, not perfection.",
+        "Talk to twenty potential customers before you build anything else; let their answers change your plan.",
+        "Apply to a student or early-stage accelerator program to get structure and outside accountability.",
+        "Study founder case studies and post-mortems to learn from mistakes you haven't made yet.",
+        "Find a co-founder or small team and build something small together to test how you actually work under pressure."
+      ],
+      resources:[
+        {name:"Y Combinator Startup School", url:"https://www.startupschool.org/", type:"Course", desc:"Free, structured startup curriculum from one of the top accelerators."},
+        {name:"Indie Hackers", url:"https://www.indiehackers.com/", type:"Community", desc:"Real revenue numbers and stories from founders building in public."},
+        {name:"Paul Graham's Essays", url:"https://paulgraham.com/articles.html", type:"Reading", desc:"Widely-read essays on startups, ideas, and how to think about building."},
+        {name:"First Round Review", url:"https://review.firstround.com/", type:"Reading", desc:"Tactical, practitioner-written advice on early-stage company building."}
+      ]
+    },
+    marketing: {
+      name:"Marketing & Growth", code:"MK",
+      category:"business",
+      short:"You know how to make people care.",
+      tagline:"You understand that a great product nobody hears about might as well not exist.",
+      why:[
+        "You think in terms of audiences, positioning, and what actually moves someone to act.",
+        "You enjoy testing and measuring — a campaign that didn't work is just information, not a failure.",
+        "You're persuasive by instinct, and you like the story-telling half of building something as much as the build itself."
+      ],
+      actions:[
+        "Run one real campaign, even a small one, and track the metrics honestly — clicks, conversions, retention.",
+        "Start a newsletter or content channel to learn the mechanics of building an audience from zero.",
+        "Get fluent in analytics tools; understanding the data is what separates marketing from guessing.",
+        "Work through a marketing case study and present it as if pitching a real stakeholder.",
+        "Apply for a growth or marketing internship where you'll own a metric, not just tasks."
+      ],
+      resources:[
+        {name:"HubSpot Academy", url:"https://academy.hubspot.com/", type:"Course", desc:"Free, well-structured courses across marketing fundamentals."},
+        {name:"Google Analytics Academy", url:"https://analytics.google.com/analytics/academy/", type:"Course", desc:"Learn the analytics tooling that underlies most marketing decisions."},
+        {name:"Demand Curve", url:"https://www.demandcurve.com/", type:"Playbooks", desc:"Practical, tactical growth marketing playbooks."},
+        {name:"Growth.Design", url:"https://growth.design/", type:"Case studies", desc:"Illustrated breakdowns of how top products drive growth."}
+      ]
+    },
+    finance: {
+      name:"Finance & Investing", code:"FN",
+      category:"business",
+      short:"You want to know if the numbers actually add up.",
+      tagline:"You trust a well-built model more than a confident opinion.",
+      why:[
+        "You default to digging into the data and the numbers before forming a view.",
+        "You like environments with clear, measurable stakes — a call is either right or wrong, and you want to be right.",
+        "You're drawn to structure and rigor, and you enjoy building models that hold up under scrutiny."
+      ],
+      actions:[
+        "Build a full financial model or DCF for a public company you're genuinely curious about.",
+        "Work through CFA Level I study material, even if you don't sit the exam yet — the rigor transfers directly.",
+        "Enter a finance or investing case competition to get real feedback on your analysis.",
+        "Get comfortable in Excel at a professional level, plus a basic familiarity with Bloomberg or similar terminals.",
+        "Network deliberately for internships — finance hiring runs heavily on referrals and informational conversations."
+      ],
+      resources:[
+        {name:"Wall Street Prep", url:"https://www.wallstreetprep.com/", type:"Course", desc:"Practitioner-built financial modeling and valuation training."},
+        {name:"CFA Institute", url:"https://www.cfainstitute.org/", type:"Certification", desc:"The globally recognized credential for investment professionals."},
+        {name:"Corporate Finance Institute", url:"https://corporatefinanceinstitute.com/", type:"Course", desc:"Accessible courses across financial modeling and analysis."},
+        {name:"Breaking Into Wall Street", url:"https://breakingintowallstreet.com/", type:"Course", desc:"Deep, practical training in investment banking and modeling skills."}
+      ]
+    },
+    medicine: {
+      name:"Medicine / Healthcare", code:"MD",
+      category:"health",
+      short:"You want to be the person someone trusts when things go wrong.",
+      tagline:"You're drawn to the weight of direct responsibility for another person's wellbeing.",
+      why:[
+        "You want work that's immediately, tangibly about another person's wellbeing.",
+        "You can handle high-stakes, high-pressure situations without freezing up.",
+        "You're willing to commit to years of rigorous training because the payoff — being trusted with people's health — matters that much to you."
+      ],
+      actions:[
+        "Get clinical exposure early: shadow a physician, volunteer at a hospital or clinic, or become an EMT or CNA.",
+        "Build a strong foundation in biology and chemistry, and start prepping for the MCAT well ahead of time.",
+        "Get involved in a research lab to build both a resume line and real scientific thinking skills.",
+        "Talk to people in the specific specialty you're curious about — the day-to-day varies enormously by field.",
+        "Look into the full range of paths — MD, PA, nursing, allied health — rather than assuming one is the only route in."
+      ],
+      resources:[
+        {name:"AAMC", url:"https://www.aamc.org/", type:"Organization", desc:"The authority on U.S. medical school admissions and the MCAT."},
+        {name:"Khan Academy MCAT Prep", url:"https://www.khanacademy.org/test-prep/mcat", type:"Course", desc:"Free, comprehensive MCAT content review."},
+        {name:"AACOM", url:"https://www.aacom.org/", type:"Organization", desc:"Information on osteopathic medical school pathways."},
+        {name:"Student Doctor Network", url:"https://www.studentdoctor.net/", type:"Community", desc:"Forums and guidance from students and professionals across health careers."}
+      ]
+    },
+    law: {
+      name:"Law", code:"LW",
+      category:"civic",
+      short:"You want to argue the case and make sure the process is fair.",
+      tagline:"You notice when something is unjust, and you want the tools to actually do something about it.",
+      why:[
+        "You think in arguments — you want to understand both sides before deciding who's right.",
+        "You care about process and fairness as much as outcomes.",
+        "You're comfortable with dense reading and precise language; ambiguity in wording bothers you."
+      ],
+      actions:[
+        "Do mock trial, moot court, or debate to test whether you actually enjoy argumentation under pressure.",
+        "Intern or volunteer at a law office, legal aid clinic, or courthouse to see the daily reality of the work.",
+        "Take a practice LSAT early to gauge the gap between where you are and where you need to be.",
+        "Read a few real appellate opinions in an area that interests you — the writing style is a preview of the work.",
+        "Talk to lawyers in different practice areas; litigation, corporate, and public interest law are very different jobs."
+      ],
+      resources:[
+        {name:"LSAC", url:"https://www.lsac.org/", type:"Organization", desc:"The official body for the LSAT and law school applications."},
+        {name:"Khan Academy LSAT Prep", url:"https://www.khanacademy.org/prep/lsat", type:"Course", desc:"Free official LSAT preparation."},
+        {name:"Oyez", url:"https://www.oyez.org/", type:"Reference", desc:"A free archive of U.S. Supreme Court case audio and opinions."},
+        {name:"American Bar Association", url:"https://www.americanbar.org/", type:"Organization", desc:"Resources on law school, practice areas, and the profession broadly."}
+      ]
+    },
+    education: {
+      name:"Education / Teaching", code:"ED",
+      category:"civic",
+      short:"You want the moment when something finally clicks for someone.",
+      tagline:"You'd rather explain something well than just know it yourself.",
+      why:[
+        "You get real satisfaction from watching someone else understand something because of how you explained it.",
+        "You're patient with repetition — teaching the same concept ten different ways doesn't wear on you.",
+        "You care about long-term impact on people, even when it's slow and hard to measure."
+      ],
+      actions:[
+        "Get real teaching reps: tutor, TA a course, or run a workshop, and pay attention to what actually lands.",
+        "Build one lesson or unit from scratch, test it on real students, then revise based on what confused them.",
+        "Look into alternative certification and fellowship-style routes if a traditional education degree isn't your path.",
+        "Learn the basics of how people learn — cognitive load, spaced repetition, formative assessment.",
+        "Talk to current teachers about workload and classroom reality, not just the mission of the job."
+      ],
+      resources:[
+        {name:"Teach For America", url:"https://www.teachforamerica.org/", type:"Organization", desc:"A well-known alternative pathway into the classroom."},
+        {name:"Edutopia", url:"https://www.edutopia.org/", type:"Reading", desc:"Practical, research-backed teaching strategies and classroom ideas."},
+        {name:"CAST (UDL)", url:"https://www.cast.org/", type:"Framework", desc:"A widely-used framework for designing lessons that reach every learner."},
+        {name:"Khan Academy", url:"https://www.khanacademy.org/", type:"Reference", desc:"Worth studying as a case study in how to teach concepts clearly at scale."}
+      ]
+    },
+    science: {
+      name:"Science / Research (Academia)", code:"SC",
+      category:"science",
+      short:"You want to be the one who finds out, not the one who's told.",
+      tagline:"An unanswered question bothers you more than an unfinished project.",
+      why:[
+        "You're genuinely curious about how something works at a level most people don't bother asking.",
+        "You're comfortable with years-long timelines and a lot of dead ends before a real result.",
+        "You care about rigor — you want to be right, not just convincing."
+      ],
+      actions:[
+        "Get into an undergraduate research lab as early as possible and stay for more than one semester.",
+        "Learn to actually read primary literature in your field, not just abstracts and summaries.",
+        "Present your work — a poster session or a small conference talk teaches you more than another semester in the lab.",
+        "Learn the statistical and computational tools your field actually uses day to day.",
+        "Talk honestly with current PhD students about the realities of grad school before committing to it."
+      ],
+      resources:[
+        {name:"Google Scholar", url:"https://scholar.google.com/", type:"Reference", desc:"Where to actually find and read primary research in your field."},
+        {name:"NSF REU Programs", url:"https://www.nsf.gov/funding/opportunities/reu-research-experiences-undergraduates", type:"Program", desc:"Funded undergraduate research experiences across nearly every science."},
+        {name:"The Carpentries", url:"https://carpentries.org/", type:"Course", desc:"Free workshops in the coding and data skills researchers actually need."},
+        {name:"Inside Higher Ed", url:"https://www.insidehighered.com/", type:"Reading", desc:"Coverage of the realities of academic careers, funding, and grad school."}
+      ]
+    },
+    creative: {
+      name:"Creative / Writer & Content", code:"CR",
+      category:"creative",
+      short:"You think in narrative, image, or voice before you think in bullet points.",
+      tagline:"You want people to feel something, not just understand a fact.",
+      why:[
+        "You default to expressing ideas through story, image, or voice rather than a slide deck.",
+        "You're willing to put unfinished, vulnerable work in front of people and revise based on their reaction.",
+        "You care as much about craft and taste as about the message itself."
+      ],
+      actions:[
+        "Finish and publish a real body of work — a short story collection, a video series, a portfolio site — not just drafts.",
+        "Build a habit of consistent output; a small amount shipped regularly beats a big project that never ships.",
+        "Study the craft deliberately: read or watch with notes on what's working, not just for enjoyment.",
+        "Get real feedback from people whose taste you respect, not just encouragement from friends.",
+        "Freelance or contribute to a real publication or channel, even unpaid at first, to work under actual constraints."
+      ],
+      resources:[
+        {name:"Reedsy", url:"https://reedsy.com/", type:"Community", desc:"Resources and a marketplace connecting writers with editors and freelance work."},
+        {name:"Contently", url:"https://contently.com/", type:"Platform", desc:"A place to build a content portfolio and connect with freelance clients."},
+        {name:"The Creative Independent", url:"https://thecreativeindependent.com/", type:"Reading", desc:"In-depth interviews with working creatives about process and craft."},
+        {name:"Skillshare", url:"https://www.skillshare.com/", type:"Course", desc:"A large library of practical creative skill classes."}
+      ]
+    },
+    trades: {
+      name:"Skilled Trades", code:"TR",
+      category:"trades",
+      short:"You want to build or fix something real with your own hands.",
+      tagline:"You'd rather master a physical craft than sit through another meeting about one.",
+      why:[
+        "You like work with an immediate, visible result — something is broken, then it isn't.",
+        "You're drawn to mastery through repetition and hands-on skill, not just theory.",
+        "You want a career with strong, direct earning potential that doesn't require a four-year degree."
+      ],
+      actions:[
+        "Look into a local apprenticeship program in the trade that interests you — electrical, plumbing, HVAC, welding.",
+        "Get hands-on time as early as possible, even informally, to confirm you actually enjoy the physical work.",
+        "Research licensing requirements in your state or country for the specific trade you're considering.",
+        "Talk to working tradespeople about pay progression, injury risk, and day-to-day reality.",
+        "Consider community college trade programs as a fast, low-cost route to certification."
+      ],
+      resources:[
+        {name:"mikeroweWORKS Foundation", url:"https://www.mikeroweworks.org/", type:"Organization", desc:"Scholarships and advocacy for skilled trades careers."},
+        {name:"CareerOneStop Apprenticeship Finder", url:"https://www.careeronestop.org/", type:"Tool", desc:"A U.S. government tool for finding registered apprenticeships near you."},
+        {name:"This Old House", url:"https://www.thisoldhouse.com/", type:"Reference", desc:"Practical, well-produced content across construction and home trades."},
+        {name:"SkillsUSA", url:"https://www.skillsusa.org/", type:"Organization", desc:"Trade skill competitions and career development for students."}
+      ]
+    },
+    arch: {
+      name:"Architect", code:"AR",
+      category:"tech",
+      short:"You want form and function to actually work together.",
+      tagline:"You see a blank site and immediately start imagining what could stand there.",
+      why:[
+        "You think spatially — you can picture how a space will feel before it exists.",
+        "You care about both the aesthetics and the technical constraints — code, structure, budget — behind a design.",
+        "You're comfortable with a long feedback loop; buildings take years, not sprints."
+      ],
+      actions:[
+        "Build a design portfolio with two or three real studio-style projects, including sketches, models, and final renderings.",
+        "Learn a CAD/BIM tool used in practice, like Revit or ArchiCAD, alongside hand-sketching fundamentals.",
+        "Visit and study buildings you admire in person; note what works and what doesn't at human scale.",
+        "Shadow or intern at a firm to see how a project actually moves from concept to construction documents.",
+        "Understand the licensure path early — a professional degree, an experience program, and the ARE exams take years."
+      ],
+      resources:[
+        {name:"NCARB", url:"https://www.ncarb.org/", type:"Organization", desc:"The official body overseeing U.S. architectural licensure and the ARE."},
+        {name:"ArchDaily", url:"https://www.archdaily.com/", type:"Reference", desc:"A huge library of built projects with plans, sections, and photos to study."},
+        {name:"Autodesk Certification", url:"https://www.autodesk.com/certification", type:"Tool", desc:"Industry-standard BIM software (Revit) worth learning early."},
+        {name:"AIA", url:"https://www.aia.org/", type:"Organization", desc:"Resources, student chapters, and career guidance for architects."}
+      ]
+    },
+    cyber: {
+      name:"Cybersecurity", code:"CS",
+      category:"tech",
+      short:"You think like an attacker so you can build like a defender.",
+      tagline:"You want to find the weak point before someone with worse intentions does.",
+      why:[
+        "You enjoy the puzzle of finding the flaw nobody else noticed.",
+        "You think adversarially by nature — you're already imagining how a system could be broken.",
+        "You want work with genuinely high stakes; a mistake in this field has real consequences."
+      ],
+      actions:[
+        "Set up a home lab and practice on legal platforms like TryHackMe or Hack The Box.",
+        "Learn networking and Linux fundamentals cold — most security work sits directly on top of them.",
+        "Earn an entry-level certification like Security+ or work toward the OSCP for offensive security.",
+        "Enter a Capture The Flag (CTF) competition to test your skills against real, timed challenges.",
+        "Read a few real breach post-mortems to understand how attacks actually happen in practice."
+      ],
+      resources:[
+        {name:"TryHackMe", url:"https://tryhackme.com/", type:"Practice", desc:"Guided, hands-on cybersecurity labs for every skill level."},
+        {name:"Hack The Box", url:"https://www.hackthebox.com/", type:"Practice", desc:"More advanced offensive security challenges and a large community."},
+        {name:"CompTIA Security+", url:"https://www.comptia.org/certifications/security", type:"Certification", desc:"A widely-recognized entry point certification into security roles."},
+        {name:"OWASP", url:"https://owasp.org/", type:"Organization", desc:"The standard reference for web application security risks and practices."}
+      ]
+    },
+    nursing: {
+      name:"Nursing / Allied Health", code:"RN",
+      category:"health",
+      short:"You want to be the person actually at the bedside.",
+      tagline:"You're drawn to hands-on patient care, not just the diagnosis behind it.",
+      why:[
+        "You want direct, ongoing contact with patients, not just an occasional consult.",
+        "You're calm and capable under pressure, and physically demanding work doesn't put you off.",
+        "You care about the full picture of a patient's care, not just one specialty slice of it."
+      ],
+      actions:[
+        "Get exposure early: volunteer at a hospital, shadow a nurse, or become a CNA to test the daily reality.",
+        "Look into accelerated BSN or direct-entry programs if you're coming from a non-nursing background.",
+        "Build strong fundamentals in anatomy, physiology, and pharmacology before clinical rotations start.",
+        "Talk to nurses in different specialties — ICU, ER, pediatrics, and home health are very different jobs.",
+        "Research the full range of allied health paths, not just nursing, before committing to one."
+      ],
+      resources:[
+        {name:"NCSBN / NCLEX", url:"https://www.ncsbn.org/", type:"Certification", desc:"The official licensing exam body for registered nurses in the U.S."},
+        {name:"American Nurses Association", url:"https://www.nursingworld.org/", type:"Organization", desc:"Resources, advocacy, and career guidance across the nursing profession."},
+        {name:"Nurse.org", url:"https://nurse.org/", type:"Reading", desc:"Practical guidance on nursing school, specialties, and career paths."},
+        {name:"Khan Academy Health & Medicine", url:"https://www.khanacademy.org/science/health-and-medicine", type:"Course", desc:"Free foundational content in anatomy and physiology."}
+      ]
+    },
+    psych: {
+      name:"Psychology / Counseling", code:"PS",
+      category:"health",
+      short:"People trust you with things they don't tell anyone else.",
+      tagline:"You want to understand why people do what they do, and actually help them change it.",
+      why:[
+        "You're a genuinely good listener, and people tend to open up to you without much effort.",
+        "You're curious about the reasons behind behavior, not just the behavior itself.",
+        "You can hold space for someone else's difficulty without needing to fix it immediately."
+      ],
+      actions:[
+        "Volunteer on a crisis line or peer support program to get real, supervised listening experience.",
+        "Take an intro psychology course seriously and identify which subfield actually interests you.",
+        "Shadow or interview a working therapist or counselor about licensure paths and daily reality.",
+        "Read a foundational text on a specific therapeutic approach, like CBT, to see if it resonates.",
+        "Understand the licensure path early — most clinical roles require a master's or doctoral degree plus supervised hours."
+      ],
+      resources:[
+        {name:"American Psychological Association", url:"https://www.apa.org/", type:"Organization", desc:"The leading professional body for psychology in the U.S., with career resources."},
+        {name:"Crisis Text Line", url:"https://www.crisistextline.org/", type:"Volunteer program", desc:"Trains volunteers to provide real, supervised crisis support."},
+        {name:"Psychology Today", url:"https://www.psychologytoday.com/", type:"Reading", desc:"Accessible articles across therapeutic approaches and specialties."},
+        {name:"NBCC", url:"https://www.nbcc.org/", type:"Certification", desc:"Information on national counselor certification and licensure paths."}
+      ]
+    },
+    consulting: {
+      name:"Consulting", code:"CN",
+      category:"business",
+      short:"You get dropped into someone else's problem and figure it out fast.",
+      tagline:"You'd rather learn a new industry every six months than master one forever.",
+      why:[
+        "You like structured problem-solving and can break a messy situation into a clear framework quickly.",
+        "You're comfortable being the outsider who has to earn credibility fast.",
+        "You want variety — different clients, industries, and problems rather than one deep specialty."
+      ],
+      actions:[
+        "Practice case interviews consistently; this is the actual hiring bar for most consulting roles.",
+        "Read a few real case studies or business teardowns and practice structuring your own analysis.",
+        "Join a case competition through your school to get real practice under time pressure.",
+        "Get comfortable presenting to skeptical audiences — the job is as much persuasion as analysis.",
+        "Talk to current consultants about the travel and hours; the lifestyle is a real tradeoff, not a footnote."
+      ],
+      resources:[
+        {name:"CaseCoach", url:"https://www.casecoach.com/", type:"Course", desc:"Structured case interview preparation used by many top applicants."},
+        {name:"Management Consulted", url:"https://managementconsulted.com/", type:"Reading", desc:"Guides, firm rankings, and interview prep for consulting recruiting."},
+        {name:"Bridgespan", url:"https://www.bridgespan.org/", type:"Case studies", desc:"Real nonprofit-sector consulting case studies if social impact interests you."},
+        {name:"Poets & Quants", url:"https://poetsandquants.com/", type:"Reading", desc:"Coverage of business school and consulting recruiting trends."}
+      ]
+    },
+    sales: {
+      name:"Sales & Business Development", code:"SL",
+      category:"business",
+      short:"You close the deal other people were too nervous to ask for.",
+      tagline:"You like the moment right before someone says yes — and you know how to get there.",
+      why:[
+        "You're energized by direct, high-stakes conversations with a clear outcome: yes or no.",
+        "You're comfortable with rejection and don't take a \"no\" personally.",
+        "You like being measured on a number — a quota motivates you rather than stressing you out."
+      ],
+      actions:[
+        "Get real reps: a retail, fundraising, or door-to-door role will teach you more than any course.",
+        "Learn a basic sales framework, like consultative selling, and practice it in mock pitches.",
+        "Get comfortable with a CRM tool like Salesforce or HubSpot; it's the operating system of the job.",
+        "Study a few great cold emails or pitch decks and break down why they actually worked.",
+        "Apply for an SDR or business development internship — it's the standard entry point into the field."
+      ],
+      resources:[
+        {name:"HubSpot Academy", url:"https://academy.hubspot.com/", type:"Course", desc:"Free, practical training across modern sales fundamentals."},
+        {name:"Salesforce Trailhead", url:"https://trailhead.salesforce.com/", type:"Course", desc:"Free hands-on training on the CRM most sales orgs run on."},
+        {name:"Gong Labs", url:"https://www.gong.io/labs/", type:"Research", desc:"Data-backed insights on what actually works in sales conversations."},
+        {name:"Trish Bertuzzi's Playbook", url:"https://thebridgegroup.com/", type:"Reading", desc:"A widely-referenced approach to building modern sales development skills."}
+      ]
+    },
+    hr: {
+      name:"Human Resources / People Ops", code:"HR",
+      category:"business",
+      short:"You want the workplace itself to actually work for people.",
+      tagline:"You notice when a team's dynamics are off, and you actually want to fix it.",
+      why:[
+        "You care about fairness and process — how decisions get made matters as much as what gets decided.",
+        "You're a natural mediator; people come to you when there's a conflict to sort out.",
+        "You think about systems — hiring, compensation, culture — as much as individual relationships."
+      ],
+      actions:[
+        "Get involved somewhere you handle real people-operations work: scheduling, onboarding, conflict.",
+        "Learn the basics of employment law in your country; it underlies almost every real HR decision.",
+        "Look into an HR-focused internship or a rotational program at a larger company.",
+        "Study a company culture you admire, or don't, and analyze what specific practices drive it.",
+        "Consider certifications like SHRM-CP once you have some real experience to anchor them to."
+      ],
+      resources:[
+        {name:"SHRM", url:"https://www.shrm.org/", type:"Organization", desc:"The leading professional body for HR, with certification and resources."},
+        {name:"HBR: People Management", url:"https://hbr.org/topic/subject/people-management", type:"Reading", desc:"Harvard Business Review's ongoing coverage of people and culture topics."},
+        {name:"AIHR", url:"https://www.aihr.com/", type:"Course", desc:"Practical, modern courses across HR and people analytics."},
+        {name:"LinkedIn Talent Blog", url:"https://www.linkedin.com/business/talent/blog", type:"Reading", desc:"Trends and practical guidance from the recruiting and HR world."}
+      ]
+    },
+    enviro: {
+      name:"Environmental Science / Sustainability", code:"EN",
+      category:"science",
+      short:"You want your work to actually slow the damage down.",
+      tagline:"You think in ecosystems and long timelines, not just quarterly results.",
+      why:[
+        "You care about environmental impact enough to want it built into your actual job, not a side hobby.",
+        "You're comfortable thinking in complex systems with a lot of interacting variables.",
+        "You want tangible, measurable outcomes — emissions reduced, habitat protected, waste diverted."
+      ],
+      actions:[
+        "Get field or lab experience through a research project, internship, or conservation volunteer program.",
+        "Learn the data and policy side too — GIS mapping, environmental regulation, or carbon accounting basics.",
+        "Follow a specific environmental issue closely enough to explain the tradeoffs, not just the talking points.",
+        "Look into sustainability-focused internships at companies now building climate or ESG teams.",
+        "Consider a specialization early — climate science, conservation, and environmental engineering are different careers."
+      ],
+      resources:[
+        {name:"EPA Careers & Internships", url:"https://www.epa.gov/careers", type:"Organization", desc:"U.S. government resources and internship listings in environmental work."},
+        {name:"Coursera: Sustainability", url:"https://www.coursera.org/browse/physical-science-and-engineering/environmental-science-and-sustainability", type:"Course", desc:"A range of structured courses across environmental science and sustainability."},
+        {name:"Grist", url:"https://grist.org/", type:"Reading", desc:"Sharp, current journalism on climate and environmental issues."},
+        {name:"Conservation Job Board", url:"https://www.conservationjobboard.com/", type:"Tool", desc:"A dedicated listing board for conservation and environmental roles."}
+      ]
+    },
+    policy: {
+      name:"Public Policy / Public Service", code:"PL",
+      category:"civic",
+      short:"You want to fix the system, not just work around it.",
+      tagline:"You get frustrated by bad rules, and you want to be in the room that writes better ones.",
+      why:[
+        "You think about problems at the level of systems and incentives, not just individual cases.",
+        "You're motivated by public impact even when the pay or prestige is lower than the private sector.",
+        "You're comfortable with slow, consensus-driven work — policy rarely moves fast."
+      ],
+      actions:[
+        "Intern with a local government office, campaign, or advocacy organization to see policymaking up close.",
+        "Pick one issue you actually care about and read the real legislation or regulation behind it, not just news coverage.",
+        "Learn the basics of policy analysis: cost-benefit thinking, stakeholder mapping, and how a bill actually becomes law.",
+        "Volunteer or work on a campaign to understand the political process from the inside.",
+        "Look into fellowship programs that place early-career people directly into government roles."
+      ],
+      resources:[
+        {name:"USAJobs", url:"https://www.usajobs.gov/", type:"Tool", desc:"The official portal for U.S. federal government jobs and internships."},
+        {name:"Coro Fellowship", url:"https://www.coro.org/", type:"Program", desc:"A well-regarded fellowship placing early-career people into public affairs rotations."},
+        {name:"Brookings Institution", url:"https://www.brookings.edu/", type:"Reading", desc:"Nonpartisan policy research and analysis across major issue areas."},
+        {name:"Partnership for Public Service", url:"https://ourpublicservice.org/", type:"Organization", desc:"Resources and research on building a career in public service."}
+      ]
+    },
+    ee: {
+      name:"Electrical Engineer", code:"EE",
+      category:"tech",
+      short:"You want to understand what actually moves the electrons.",
+      tagline:"Circuits, signals, and power systems make sense to you in a way most people find opaque.",
+      why:[
+        "You think in circuits and signals, and you want to understand what's actually happening inside every device you use.",
+        "You like problems with clean physical laws behind them — Ohm's law doesn't change, and you find that reassuring.",
+        "You want deep technical specialization in something that underlies almost every modern system."
+      ],
+      actions:[
+        "Build a few real circuits — start with something like an Arduino or Raspberry Pi project and work up to your own PCB design.",
+        "Learn a simulation tool like LTspice or MATLAB/Simulink and use it on a real design problem.",
+        "Join a robotics, power, or embedded systems project team to apply theory to something that actually has to work.",
+        "Get comfortable reading datasheets — it's a skill nobody teaches directly but everyone in the field needs.",
+        "Apply for internships in power, embedded systems, semiconductors, or telecom to see which subfield actually fits."
+      ],
+      resources:[
+        {name:"All About Circuits", url:"https://www.allaboutcircuits.com/", type:"Reference", desc:"A deep, practical reference for circuit theory and electronics fundamentals."},
+        {name:"IEEE", url:"https://www.ieee.org/", type:"Organization", desc:"The leading professional body for electrical and electronics engineers."},
+        {name:"Ben Eater", url:"https://www.youtube.com/c/BenEater", type:"Video series", desc:"Exceptionally clear, hands-on explanations of circuits and computer architecture."},
+        {name:"LTspice", url:"https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html", type:"Tool", desc:"A free, industry-standard circuit simulation tool worth learning early."}
+      ]
+    },
+    aero: {
+      name:"Aerospace Engineer", code:"AE",
+      category:"tech",
+      short:"You want to design things that actually leave the ground.",
+      tagline:"You think about lift, thrust, and structural limits the way other people think about traffic.",
+      why:[
+        "You're drawn to extreme engineering constraints — weight, heat, and failure margins actually matter here.",
+        "You want work connected to something bigger than yourself, whether that's flight or space.",
+        "You like environments with rigorous process and testing, because the cost of being wrong is real."
+      ],
+      actions:[
+        "Join a rocketry, UAV, or aerospace design team to get real systems-engineering experience.",
+        "Learn the fundamentals of aerodynamics and orbital mechanics beyond just the class requirement.",
+        "Build and fly something — even a model rocket or a basic drone teaches real design tradeoffs.",
+        "Get comfortable with a simulation tool relevant to the subfield you're drawn to, like CFD or trajectory software.",
+        "Apply for internships at aerospace primes, startups, or a national lab to see the industry from the inside."
+      ],
+      resources:[
+        {name:"AIAA", url:"https://www.aiaa.org/", type:"Organization", desc:"The leading professional society for aerospace engineers, with student resources."},
+        {name:"NASA STEM", url:"https://www.nasa.gov/stem/", type:"Program", desc:"Internships, challenges, and educational resources directly from NASA."},
+        {name:"Everyday Astronaut", url:"https://everydayastronaut.com/", type:"Reading", desc:"Accessible, technically serious coverage of rockets and spaceflight."},
+        {name:"National Association of Rocketry", url:"https://www.nar.org/", type:"Community", desc:"A hands-on way to actually build and launch rockets as a hobbyist."}
+      ]
+    },
+    biomed: {
+      name:"Biomedical Engineer", code:"BM",
+      category:"tech",
+      short:"You want to engineer solutions for the human body itself.",
+      tagline:"You sit right at the intersection of biology and hard engineering, and that's exactly where you want to be.",
+      why:[
+        "You're fascinated by the body as a system, and you want to design things that work with it.",
+        "You like interdisciplinary work — this field forces you to speak both biology and engineering fluently.",
+        "You want your technical work to have an obvious, direct connection to human health."
+      ],
+      actions:[
+        "Get into a biomedical or bioengineering lab as early as possible, even in a supporting role.",
+        "Learn the basics of both a CAD/engineering tool and human physiology; you'll need both fluently.",
+        "Build a project around a real medical device concept, even a simple one, to learn the design constraints involved.",
+        "Look into FDA regulatory basics early — it shapes almost everything in this field eventually.",
+        "Apply for internships at medical device companies or biomedical research labs."
+      ],
+      resources:[
+        {name:"BMES", url:"https://www.bmes.org/", type:"Organization", desc:"The Biomedical Engineering Society, with student chapters and career resources."},
+        {name:"FDA Medical Devices", url:"https://www.fda.gov/medical-devices", type:"Reference", desc:"The regulatory landscape that shapes most biomedical engineering careers."},
+        {name:"Khan Academy: Health & Medicine", url:"https://www.khanacademy.org/science/health-and-medicine", type:"Course", desc:"Free foundational content bridging biology and engineering concepts."},
+        {name:"NIBIB", url:"https://www.nibib.nih.gov/", type:"Organization", desc:"The National Institute of Biomedical Imaging and Bioengineering's resources and funding info."}
+      ]
+    },
+    chemeng: {
+      name:"Chemical Engineer", code:"CE",
+      category:"tech",
+      short:"You want to make a chemical process work at real scale.",
+      tagline:"A reaction that works in a beaker is one thing — making it work in a plant is the actual problem you want to solve.",
+      why:[
+        "You're comfortable with both chemistry and the hard math of process design.",
+        "You like optimizing systems with a lot of interacting variables — temperature, pressure, flow, yield.",
+        "You want work that's tangibly industrial: plants, refineries, and real production lines."
+      ],
+      actions:[
+        "Get into a process engineering or chemistry-adjacent lab to see real experimental design in practice.",
+        "Learn a process simulation tool like Aspen Plus and apply it to a real design problem.",
+        "Understand the basics of process safety early; it's central to how the field actually operates.",
+        "Look into co-ops with a chemical, energy, or materials company — this field is heavily co-op-driven.",
+        "Study a real plant process, like refining or pharma manufacturing, end to end to see how the pieces fit together."
+      ],
+      resources:[
+        {name:"AIChE", url:"https://www.aiche.org/", type:"Organization", desc:"The American Institute of Chemical Engineers, with student resources and career guidance."},
+        {name:"Aspen Plus", url:"https://www.aspentech.com/en/products/engineering/aspen-plus", type:"Tool", desc:"Industry-standard process simulation software worth learning early."},
+        {name:"NIOSH", url:"https://www.cdc.gov/niosh/", type:"Reference", desc:"U.S. government resources on process and chemical safety fundamentals."},
+        {name:"LearnChemE", url:"https://learncheme.com/", type:"Course", desc:"Free screencasts and simulations covering core chemical engineering concepts."}
+      ]
+    },
+    vet: {
+      name:"Veterinarian", code:"VT",
+      category:"health",
+      short:"You want to be the doctor for patients who can't explain what's wrong.",
+      tagline:"You're drawn to medicine, but the patient you picture has fur, feathers, or scales.",
+      why:[
+        "You want hands-on clinical medicine without the patient being able to describe their own symptoms.",
+        "You're comfortable being both doctor and detective, since diagnosis here relies more on observation.",
+        "You care about animal welfare enough to want it to be the center of your actual career."
+      ],
+      actions:[
+        "Get real animal-handling experience early: volunteer at a shelter, vet clinic, or farm.",
+        "Shadow a vet in more than one setting — small animal, large animal, and exotic practices are very different jobs.",
+        "Build a strong foundation in biology and chemistry well ahead of vet school applications.",
+        "Get research or animal-science experience to strengthen your application and confirm your interest.",
+        "Understand the full cost and timeline of vet school early; it's a serious, expensive commitment worth planning for."
+      ],
+      resources:[
+        {name:"AAVMC", url:"https://www.aavmc.org/", type:"Organization", desc:"The official body overseeing veterinary medical college admissions in the U.S."},
+        {name:"AVMA", url:"https://www.avma.org/", type:"Organization", desc:"The American Veterinary Medical Association, with career and student resources."},
+        {name:"VIN", url:"https://www.vin.com/", type:"Community", desc:"A professional network and knowledge base for veterinary students and vets."},
+        {name:"Khan Academy: Health & Medicine", url:"https://www.khanacademy.org/science/health-and-medicine", type:"Course", desc:"Free foundational biology and physiology content relevant to vet school prep."}
+      ]
+    },
+    dentist: {
+      name:"Dentist", code:"DT",
+      category:"health",
+      short:"You want precise, hands-on clinical work with a visible result.",
+      tagline:"You like medicine that's tactile and immediate — you can see and fix the problem in the same visit.",
+      why:[
+        "You want detailed, hands-on procedural work more than long diagnostic mysteries.",
+        "You like the idea of running your own practice one day, with real business ownership alongside clinical work.",
+        "You care about a specific, visible kind of patient relief — pain resolved, function restored, right in front of you."
+      ],
+      actions:[
+        "Shadow a dentist in a general practice and, if possible, a specialist office to compare the day-to-day.",
+        "Get strong in the sciences well ahead of the DAT and dental school applications.",
+        "Build fine motor skill through anything hands-on and precise — art, model-building, or a relevant hobby genuinely helps.",
+        "Get clinical exposure through a dental assistant or hygienist role if you can, even part-time.",
+        "Understand the full path and the real cost of dental school early."
+      ],
+      resources:[
+        {name:"ADEA", url:"https://www.adea.org/", type:"Organization", desc:"The American Dental Education Association, with school and career resources."},
+        {name:"ADA", url:"https://www.ada.org/", type:"Organization", desc:"The leading professional body for dentists in the U.S."},
+        {name:"DAT Bootcamp", url:"https://datbootcamp.com/", type:"Course", desc:"Widely-used prep resources for the Dental Admission Test."},
+        {name:"Khan Academy: Health & Medicine", url:"https://www.khanacademy.org/science/health-and-medicine", type:"Course", desc:"Free foundational science content relevant to dental school prep."}
+      ]
+    },
+    pharm: {
+      name:"Pharmacist", code:"RX",
+      category:"health",
+      short:"You want to be the last, careful check before medication reaches someone.",
+      tagline:"You care about precision and safety in a way that makes you a natural fit for pharmacology.",
+      why:[
+        "You're detail-oriented in a way that actually matters — a dosing error here has real consequences.",
+        "You like the combination of deep chemistry knowledge and direct patient interaction.",
+        "You want a clinical career with more predictable hours than many other healthcare paths."
+      ],
+      actions:[
+        "Get exposure early by working as a pharmacy technician; it's the standard way to confirm real interest.",
+        "Build a strong chemistry and biology foundation ahead of PCAT and PharmD applications.",
+        "Talk to pharmacists in different settings — retail, hospital, and industry are very different jobs.",
+        "Learn the basics of drug interactions and clinical pharmacology beyond the intro course level.",
+        "Understand the full PharmD path and licensure requirements early, since they vary somewhat by country."
+      ],
+      resources:[
+        {name:"AACP", url:"https://www.aacp.org/", type:"Organization", desc:"The American Association of Colleges of Pharmacy, with school and career resources."},
+        {name:"PharmCAS", url:"https://pharmcas.org/", type:"Tool", desc:"The centralized application service for U.S. PharmD programs."},
+        {name:"Drugs.com", url:"https://www.drugs.com/", type:"Reference", desc:"An accessible reference for drug interactions and clinical pharmacology basics."},
+        {name:"ASHP", url:"https://www.ashp.org/", type:"Organization", desc:"The American Society of Health-System Pharmacists, focused on hospital pharmacy careers."}
+      ]
+    },
+    pt: {
+      name:"Physical Therapist", code:"PT",
+      category:"health",
+      short:"You want to help someone move well again.",
+      tagline:"You think in movement, mechanics, and gradual, measurable recovery.",
+      why:[
+        "You're drawn to the intersection of biomechanics and direct patient care.",
+        "You like measurable progress — a patient regaining range of motion is a clear, satisfying outcome.",
+        "You want a hands-on clinical career with strong, ongoing relationships with your patients."
+      ],
+      actions:[
+        "Get observation hours in a PT clinic; most DPT programs require this before you can even apply.",
+        "Build a strong foundation in anatomy, physiology, and biomechanics.",
+        "Get involved in sports, kinesiology, or exercise science coursework or research if it's available to you.",
+        "Talk to PTs in different specialties — sports, orthopedic, neuro, and pediatric practice all differ a lot.",
+        "Understand the DPT path, now a doctoral degree in the U.S., and plan your timeline accordingly."
+      ],
+      resources:[
+        {name:"APTA", url:"https://www.apta.org/", type:"Organization", desc:"The American Physical Therapy Association, with student and career resources."},
+        {name:"PTCAS", url:"https://ptcas.liaisoncas.com/", type:"Tool", desc:"The centralized application service for U.S. DPT programs."},
+        {name:"Khan Academy: Health & Medicine", url:"https://www.khanacademy.org/science/health-and-medicine", type:"Course", desc:"Free foundational anatomy and physiology content."},
+        {name:"MedBridge", url:"https://www.medbridgeeducation.com/", type:"Course", desc:"Continuing education widely used in the physical therapy profession."}
+      ]
+    },
+    accounting: {
+      name:"Accountant / CPA", code:"AC",
+      category:"business",
+      short:"You want the numbers to be exactly right, every time.",
+      tagline:"You find real satisfaction in a balance sheet that actually balances.",
+      why:[
+        "You're detail-oriented and comfortable with rules-based, precise work.",
+        "You like the idea of being the person an organization actually trusts with its numbers.",
+        "You want a career with a clear, well-defined credential and a stable, structured path forward."
+      ],
+      actions:[
+        "Get an internship at an accounting firm during a tax or audit busy season if possible.",
+        "Start planning for the CPA exam early; the credit-hour and coursework requirements take real lead time.",
+        "Get comfortable in Excel at a genuinely advanced level; it's still the daily tool of the profession.",
+        "Learn the basics of both tax and audit work to see which track actually interests you more.",
+        "Talk to CPAs in industry versus public accounting; the day-to-day and career paths differ significantly."
+      ],
+      resources:[
+        {name:"AICPA", url:"https://www.aicpa.org/", type:"Organization", desc:"The American Institute of CPAs, with exam and career resources."},
+        {name:"Becker CPA Review", url:"https://www.becker.com/cpa-review", type:"Course", desc:"A widely-used CPA exam preparation program."},
+        {name:"Corporate Finance Institute", url:"https://corporatefinanceinstitute.com/", type:"Course", desc:"Accessible courses across accounting, modeling, and finance fundamentals."},
+        {name:"r/Accounting", url:"https://www.reddit.com/r/Accounting/", type:"Community", desc:"An active community for real talk about the profession and exam prep."}
+      ]
+    },
+    actuary: {
+      name:"Actuary", code:"AY",
+      category:"business",
+      short:"You want to put a precise number on risk.",
+      tagline:"You're the person who can turn uncertainty into a defensible number, and that's oddly satisfying to you.",
+      why:[
+        "You're excellent with math and statistics and actually enjoy applying them to real-world problems.",
+        "You like a career with a clear, exam-based credentialing path rather than an ambiguous one.",
+        "You want high-stakes analytical work without needing to be client-facing all day."
+      ],
+      actions:[
+        "Start studying for the first actuarial exam early; passing exams is the actual hiring bar.",
+        "Learn probability and statistics deeply — it's the core toolkit of the entire profession.",
+        "Get an actuarial internship, which is close to a requirement for a full-time offer at most firms.",
+        "Learn Excel and at least one programming language relevant to actuarial work, like R or Python.",
+        "Understand the difference between life, health, and property & casualty tracks before committing to one."
+      ],
+      resources:[
+        {name:"Society of Actuaries", url:"https://www.soa.org/", type:"Organization", desc:"The official body for actuarial exams and credentials in life, health, and retirement."},
+        {name:"Casualty Actuarial Society", url:"https://www.casact.org/", type:"Organization", desc:"The official body for property and casualty actuarial credentials."},
+        {name:"Coaching Actuaries", url:"https://www.coachingactuaries.com/", type:"Course", desc:"Widely-used exam preparation for actuarial exams."},
+        {name:"Be An Actuary", url:"https://www.beanactuary.org/", type:"Reading", desc:"A joint resource explaining the profession and how to get started."}
+      ]
+    },
+    realestate: {
+      name:"Real Estate", code:"RE",
+      category:"business",
+      short:"You want to help people make the biggest financial decision of their lives.",
+      tagline:"You understand property, negotiation, and timing in a way that makes people trust you with a major purchase.",
+      why:[
+        "You're comfortable with sales and negotiation, but grounded in real financial and market analysis.",
+        "You like the independence of building your own book of clients rather than a fixed corporate ladder.",
+        "You want work that's tangible — buildings, neighborhoods, and deals you can actually point to."
+      ],
+      actions:[
+        "Get licensed; requirements vary by state or country, but it's usually the fastest real entry point.",
+        "Shadow or assist an experienced agent or broker to learn the actual client-facing workflow.",
+        "Learn to read a market: comps, cap rates, and basic property valuation, even before you need them professionally.",
+        "Build a network deliberately; this business runs almost entirely on relationships and referrals.",
+        "Decide early whether you're drawn to residential, commercial, or development — they're quite different careers."
+      ],
+      resources:[
+        {name:"NAR", url:"https://www.nar.realtor/", type:"Organization", desc:"The leading professional body for real estate agents in the U.S."},
+        {name:"BiggerPockets", url:"https://www.biggerpockets.com/", type:"Community", desc:"A large, practical community covering real estate investing and careers."},
+        {name:"Real Estate Express", url:"https://www.realestateexpress.com/", type:"Course", desc:"Licensing coursework used across many U.S. states."},
+        {name:"CCIM Institute", url:"https://www.ccim.com/", type:"Certification", desc:"A respected credential for those pursuing commercial real estate."}
+      ]
+    },
+    logistics: {
+      name:"Supply Chain & Logistics", code:"LG",
+      category:"business",
+      short:"You want to make sure the right thing shows up in the right place on time.",
+      tagline:"You think in flows, bottlenecks, and lead times, and you actually enjoy untangling a messy supply chain.",
+      why:[
+        "You like systems thinking applied to something concrete and physical, not just abstract data.",
+        "You're energized by solving real bottlenecks that cost real money when they go wrong.",
+        "You want a career where operational improvements have a direct, measurable impact."
+      ],
+      actions:[
+        "Learn the fundamentals of inventory management, forecasting, and logistics network design.",
+        "Get comfortable in Excel and at least one supply chain or ERP tool used in industry, like SAP.",
+        "Look for an internship in operations, procurement, or logistics at a manufacturer or retailer.",
+        "Study a real supply chain disruption case and analyze what actually went wrong.",
+        "Consider ASCM/APICS certification once you have some real experience to anchor it to."
+      ],
+      resources:[
+        {name:"ASCM", url:"https://www.ascm.org/", type:"Organization", desc:"The leading professional body and certification provider for supply chain management."},
+        {name:"Supply Chain Dive", url:"https://www.supplychaindive.com/", type:"Reading", desc:"Current, practitioner-focused news on logistics and supply chain."},
+        {name:"MIT CTL", url:"https://ctl.mit.edu/", type:"Research", desc:"MIT's Center for Transportation & Logistics, with courses and research."},
+        {name:"SAP Learning", url:"https://learning.sap.com/", type:"Tool", desc:"Training on the ERP software widely used across supply chain roles."}
+      ]
+    },
+    gamedev: {
+      name:"Game Designer / Developer", code:"GD",
+      category:"tech",
+      short:"You want to build the worlds other people spend hours inside.",
+      tagline:"You think about mechanics, pacing, and player feeling the way a novelist thinks about plot.",
+      why:[
+        "You care about how a system feels to interact with, not just whether it functions.",
+        "You're willing to prototype, playtest, and throw away work that isn't fun yet.",
+        "You want to combine technical, visual, and design thinking in one career."
+      ],
+      actions:[
+        "Finish and ship at least one small, complete game — scope matters more than ambition for a first project.",
+        "Learn a real engine, like Unity, Unreal, or Godot, deeply rather than superficially.",
+        "Get your game playtested by strangers, not just friends, and actually act on the feedback.",
+        "Study the design of a game you love and write out exactly what makes its core loop work.",
+        "Apply for internships or join a student game jam team to build real collaborative experience."
+      ],
+      resources:[
+        {name:"Unity Learn", url:"https://learn.unity.com/", type:"Course", desc:"Free, structured courses on one of the most widely-used game engines."},
+        {name:"GDC Vault", url:"https://www.gdcvault.com/", type:"Reading", desc:"Talks from the Game Developers Conference covering design and technical craft."},
+        {name:"itch.io", url:"https://itch.io/", type:"Platform", desc:"A place to publish, playtest, and discover indie games, including game jams."},
+        {name:"Godot Engine", url:"https://godotengine.org/", type:"Tool", desc:"A free, open-source engine that's a strong starting point for solo developers."}
+      ]
+    },
+    film: {
+      name:"Film & Video Production", code:"FM",
+      category:"creative",
+      short:"You think in shots, cuts, and pacing.",
+      tagline:"You want to actually make the thing, not just consume it — camera in hand or timeline open.",
+      why:[
+        "You think visually and temporally — you can picture how a scene should cut together.",
+        "You're comfortable with the technical and the creative sides of production at once.",
+        "You want work that results in something people actually watch and feel something about."
+      ],
+      actions:[
+        "Make something short and finish it — a two-minute film teaches you more than an unfinished feature script.",
+        "Learn one editing tool, like Premiere, DaVinci Resolve, or Final Cut, deeply rather than dabbling in several.",
+        "Work on someone else's set or production in any role; the crew experience teaches you the real workflow.",
+        "Study a scene you admire shot-by-shot and figure out exactly why the choices work.",
+        "Build a reel or portfolio of finished work, even short, rather than a long list of unfinished ideas."
+      ],
+      resources:[
+        {name:"No Film School", url:"https://nofilmschool.com/", type:"Reading", desc:"Practical, technically grounded coverage of independent filmmaking."},
+        {name:"DaVinci Resolve", url:"https://www.blackmagicdesign.com/products/davinciresolve", type:"Tool", desc:"A free, professional-grade editing and color tool worth learning early."},
+        {name:"StudioBinder Blog", url:"https://www.studiobinder.com/blog/", type:"Reading", desc:"Deep breakdowns of shot composition, blocking, and production workflow."},
+        {name:"Sundance Collab", url:"https://collab.sundance.org/", type:"Community", desc:"Courses and community from the Sundance Institute for independent filmmakers."}
+      ]
+    },
+    music: {
+      name:"Music / Performing Arts", code:"MU",
+      category:"creative",
+      short:"You'd rather perform or compose than just listen.",
+      tagline:"You think in melody, rhythm, and timing, and you want that to be the actual work.",
+      why:[
+        "Performance or composition genuinely energizes you rather than draining you.",
+        "You're willing to put in the unglamorous repetition that real technical mastery requires.",
+        "You want a career where your craft, not just your resume, is the thing being judged."
+      ],
+      actions:[
+        "Perform in front of real audiences regularly, not just in private practice.",
+        "Record and finish actual pieces of work, even imperfect ones — a finished song beats an endless work-in-progress.",
+        "Learn basic music business: royalties, sync licensing, and how musicians actually get paid.",
+        "Study the specific artists or composers who move you and break down what they're actually doing technically.",
+        "Look into session work, teaching, or pit work as realistic ways to build income while pursuing your own material."
+      ],
+      resources:[
+        {name:"Berklee Online", url:"https://online.berklee.edu/", type:"Course", desc:"Structured music courses from one of the leading music schools."},
+        {name:"DIY Musician", url:"https://diymusician.cdbaby.com/", type:"Reading", desc:"Practical guidance on the business side of an independent music career."},
+        {name:"MusicianWages", url:"https://www.musicianwages.com/", type:"Reading", desc:"Honest, practical coverage of how working musicians actually make a living."},
+        {name:"IMSLP", url:"https://imslp.org/", type:"Reference", desc:"A free library of public-domain sheet music worth studying."}
+      ]
+    },
+    journalism: {
+      name:"Journalism & Broadcasting", code:"JR",
+      category:"creative",
+      short:"You want to find out what's actually true and say it clearly.",
+      tagline:"You care about getting the facts right under real time pressure.",
+      why:[
+        "You're driven to find out what actually happened, not just repeat what you were told.",
+        "You can write or speak clearly and quickly, even under deadline pressure.",
+        "You believe accurate, accessible information genuinely matters to how people make decisions."
+      ],
+      actions:[
+        "Write and publish real stories, even for a student paper or a personal newsletter, on a consistent schedule.",
+        "Learn to verify a claim properly: primary sources, public records, and multiple independent confirmations.",
+        "Get an internship at a local paper, station, or digital outlet; local news is still the best training ground.",
+        "Learn basic audio or video production if you're interested in broadcast or podcast journalism.",
+        "Study a piece of reporting you admire and note exactly how the writer structured and sourced it."
+      ],
+      resources:[
+        {name:"Poynter", url:"https://www.poynter.org/", type:"Organization", desc:"A leading institute for journalism training and media ethics."},
+        {name:"Society of Professional Journalists", url:"https://www.spj.org/", type:"Organization", desc:"Ethics resources, student chapters, and career guidance for journalists."},
+        {name:"Investigative Reporters and Editors", url:"https://www.ire.org/", type:"Organization", desc:"Training and resources specifically for investigative and data journalism."},
+        {name:"Columbia Journalism Review", url:"https://www.cjr.org/", type:"Reading", desc:"Ongoing critical coverage of the journalism industry itself."}
+      ]
+    },
+    fashion: {
+      name:"Fashion Design", code:"FA",
+      category:"creative",
+      short:"You want to design clothes people actually want to wear.",
+      tagline:"You see fabric, silhouette, and construction where other people just see an outfit.",
+      why:[
+        "You think visually and materially — you can picture how a garment should move and fit.",
+        "You care about both the creative vision and the practical construction behind it.",
+        "You want to build a body of work that has your specific point of view running through it."
+      ],
+      actions:[
+        "Design and construct real garments, not just sketches; sewing and pattern-making matter as much as drawing.",
+        "Build a focused portfolio around a clear point of view rather than a scattered range of styles.",
+        "Learn the business side early: sourcing, production costs, and how a small line actually gets made.",
+        "Intern with a designer, brand, or garment manufacturer to see real production constraints firsthand.",
+        "Study fashion history deliberately; knowing what's been done sharpens what you actually want to say."
+      ],
+      resources:[
+        {name:"Parsons School of Design", url:"https://www.newschool.edu/parsons/", type:"Course", desc:"Fashion design coursework and resources from a leading design school."},
+        {name:"Business of Fashion", url:"https://www.businessoffashion.com/", type:"Reading", desc:"Sharp, current coverage of the fashion industry's business side."},
+        {name:"CFDA", url:"https://cfda.com/", type:"Organization", desc:"The Council of Fashion Designers of America, with resources for emerging designers."},
+        {name:"Coursera: Fashion Design", url:"https://www.coursera.org/", type:"Course", desc:"Structured online courses covering design and construction fundamentals."}
+      ]
+    },
+    culinary: {
+      name:"Culinary Arts / Chef", code:"CU",
+      category:"trades",
+      short:"You want to run a kitchen line, not just cook at home.",
+      tagline:"You want the heat, the pace, and the precision of a real professional kitchen.",
+      why:[
+        "You genuinely enjoy the physical, fast-paced intensity of real kitchen work.",
+        "You care about technique and consistency, not just creativity.",
+        "You want a craft you can keep getting better at for an entire career."
+      ],
+      actions:[
+        "Get real kitchen experience as early as possible, even in an entry-level line role; nothing replaces the actual pace.",
+        "Learn foundational technique deliberately — knife skills, mother sauces, and proper temperature control.",
+        "Consider culinary school versus an apprenticeship path honestly; both work, but they suit different people.",
+        "Stage, meaning work a trial shift, at a kitchen you admire to see if the environment actually fits you.",
+        "Learn the business side eventually — food cost, menu design, and margins — if you want to run your own kitchen."
+      ],
+      resources:[
+        {name:"ICE", url:"https://www.ice.edu/", type:"Course", desc:"A leading culinary school with both professional and recreational programs."},
+        {name:"Culinary Agents", url:"https://culinaryagents.com/", type:"Tool", desc:"A job platform specifically for restaurant and culinary careers."},
+        {name:"ServSafe", url:"https://www.servsafe.com/", type:"Certification", desc:"The standard U.S. food safety certification for kitchen professionals."},
+        {name:"Serious Eats: Technique", url:"https://www.seriouseats.com/technique", type:"Reading", desc:"Rigorous, technique-focused food writing worth studying."}
+      ]
+    },
+    hospitality: {
+      name:"Hospitality & Hotel Management", code:"HS",
+      category:"trades",
+      short:"You want every detail of someone's stay to be exactly right.",
+      tagline:"You think in guest experience — the small details other people don't notice are the whole job to you.",
+      why:[
+        "You're energized by making a stranger's experience genuinely better, start to finish.",
+        "You like operational complexity — a hotel is dozens of moving systems that all have to work together.",
+        "You want a people-facing career with real potential to run something of your own eventually."
+      ],
+      actions:[
+        "Get entry-level hospitality experience — front desk, food and beverage, or events — to learn the operation firsthand.",
+        "Learn the property management systems the industry actually runs on, even at a basic level.",
+        "Study a hotel or hospitality brand you admire and figure out specifically what makes their guest experience work.",
+        "Look into hospitality management programs or a rotational management-training track at a hotel group.",
+        "Talk to general managers about the career path; hospitality management ladders are often faster than people expect."
+      ],
+      resources:[
+        {name:"AHLA", url:"https://www.ahla.com/", type:"Organization", desc:"The leading trade association for the U.S. hotel industry."},
+        {name:"Hospitality Net", url:"https://www.hospitalitynet.org/", type:"Reading", desc:"Industry news and analysis across hotels and hospitality."},
+        {name:"Cornell Hotel Administration", url:"https://sha.cornell.edu/", type:"Course", desc:"Executive education and resources from a leading hospitality program."},
+        {name:"eHotelier", url:"https://www.ehotelier.com/", type:"Community", desc:"Industry news, jobs, and community for hospitality professionals."}
+      ]
+    },
+    aviation: {
+      name:"Aviation / Pilot", code:"AV",
+      category:"trades",
+      short:"You want total ownership over a single, high-stakes system.",
+      tagline:"You want the discipline and precision of the cockpit, not just an interest in planes.",
+      why:[
+        "You're drawn to procedure, precision, and total personal responsibility for the outcome.",
+        "You can stay calm and methodical under real pressure, not just in theory.",
+        "You want a career built on clear, measurable certifications and hours rather than an ambiguous path."
+      ],
+      actions:[
+        "Take an introductory flight lesson early to confirm the reality matches the idea before committing further.",
+        "Understand the path clearly: private pilot license, instrument rating, commercial license, and hours required.",
+        "Look into flight schools versus a collegiate aviation program, since cost and timeline vary a lot between them.",
+        "Talk to working pilots about the lifestyle, especially early-career regional airline schedules.",
+        "Consider military aviation as an alternative path if that route appeals to you and fits your goals."
+      ],
+      resources:[
+        {name:"FAA Become a Pilot", url:"https://www.faa.gov/pilots/become", type:"Organization", desc:"The official U.S. resource for pilot certification requirements and paths."},
+        {name:"AOPA", url:"https://www.aopa.org/", type:"Organization", desc:"The Aircraft Owners and Pilots Association, with training and career resources."},
+        {name:"r/flying", url:"https://www.reddit.com/r/flying/", type:"Community", desc:"An active, practical community of pilots and students discussing the real path."},
+        {name:"Airline Pilot Central", url:"https://www.airlinepilotcentral.com/", type:"Reference", desc:"Data on airline pay scales, hiring, and career progression."}
+      ]
+    },
+    military: {
+      name:"Military / Defense", code:"ML",
+      category:"civic",
+      short:"You want a structured mission, not just a job.",
+      tagline:"You're drawn to discipline, clear rank, and being part of something with real stakes.",
+      why:[
+        "You want structure and clear purpose, and a defined chain of command doesn't bother you — it appeals to you.",
+        "You're comfortable with physical demands and disciplined training.",
+        "You want a career that offers both a mission and a genuinely clear path of advancement."
+      ],
+      actions:[
+        "Talk to a recruiter and, separately, to actual service members about the honest day-to-day reality.",
+        "Research officer versus enlisted paths carefully — they differ significantly in education requirements and role.",
+        "Consider ROTC or a service academy early if a commissioned officer path interests you.",
+        "Get physically prepared well ahead of any entrance requirements; fitness standards are non-negotiable.",
+        "Think through your specific interest area — aviation, engineering, medicine, intelligence — since the military spans all of them."
+      ],
+      resources:[
+        {name:"Today's Military", url:"https://www.todaysmilitary.com/", type:"Organization", desc:"An official U.S. Department of Defense resource on service branches and careers."},
+        {name:"Army ROTC", url:"https://www.goarmy.com/rotc.html", type:"Program", desc:"Information on the Reserve Officers' Training Corps commissioning path."},
+        {name:"Military.com", url:"https://www.military.com/join-armed-forces", type:"Reading", desc:"Independent, practical coverage of enlistment and career paths."},
+        {name:"VA Careers & Employment", url:"https://www.va.gov/careers-employment/", type:"Organization", desc:"Resources on both service and the transition to civilian careers afterward."}
+      ]
+    },
+    urbanplanning: {
+      name:"Urban Planning", code:"UP",
+      category:"civic",
+      short:"You want to shape how a place actually works for the people in it.",
+      tagline:"You think about zoning, transit, and density the way other people think about their own neighborhood.",
+      why:[
+        "You think in systems at the scale of a whole neighborhood or city, not just a single building.",
+        "You care about how design decisions affect real people's daily lives, often invisibly.",
+        "You're comfortable with the slow, political, consensus-driven pace of public-sector work."
+      ],
+      actions:[
+        "Attend a real local planning or zoning board meeting to see how decisions actually get made.",
+        "Learn GIS mapping basics; it's the core technical tool of the profession.",
+        "Study a specific neighborhood's history and figure out how past planning decisions shaped it.",
+        "Intern with a city planning department, transit authority, or planning consultancy.",
+        "Look into Master's in Urban Planning programs and their accreditation if you want to go deep."
+      ],
+      resources:[
+        {name:"American Planning Association", url:"https://www.planning.org/", type:"Organization", desc:"The leading professional body for urban planners in the U.S."},
+        {name:"Strong Towns", url:"https://www.strongtowns.org/", type:"Reading", desc:"An influential, accessible perspective on how cities actually grow and fail."},
+        {name:"CityLab", url:"https://www.bloomberg.com/citylab", type:"Reading", desc:"Ongoing journalism on urban design, transit, and city policy."},
+        {name:"QGIS", url:"https://qgis.org/", type:"Tool", desc:"A free, open-source GIS tool worth learning early."}
+      ]
+    },
+    socialwork: {
+      name:"Social Work", code:"SK",
+      category:"civic",
+      short:"You want to be the person a family calls in their hardest moment.",
+      tagline:"You want direct, difficult, meaningful work with people who are genuinely struggling.",
+      why:[
+        "You can hold space for real hardship without it overwhelming you.",
+        "You care about connecting people to systems and resources, not just offering sympathy.",
+        "You want work with direct, tangible impact on specific people's lives, even when it's hard."
+      ],
+      actions:[
+        "Volunteer with a social services organization to see the real day-to-day work before committing to it.",
+        "Learn the basics of case management and the specific systems, like housing or benefits, in your area.",
+        "Understand the licensure path, typically an MSW, and the different specializations within the field.",
+        "Talk to working social workers honestly about caseloads, burnout, and what actually sustains them.",
+        "Build genuine self-care habits early; this field has a real burnout risk if you don't plan for it."
+      ],
+      resources:[
+        {name:"NASW", url:"https://www.socialworkers.org/", type:"Organization", desc:"The National Association of Social Workers, with career and licensure resources."},
+        {name:"Council on Social Work Education", url:"https://www.cswe.org/", type:"Organization", desc:"The accrediting body for social work education programs."},
+        {name:"SocialWorkLicensure.org", url:"https://www.socialworklicensure.org/", type:"Reference", desc:"State-by-state guidance on licensure requirements in the U.S."},
+        {name:"NASW Career Center", url:"https://careers.socialworkers.org/", type:"Tool", desc:"A dedicated job board for social work roles."}
+      ]
+    },
+    photography: {
+      name:"Photography", code:"PH",
+      category:"creative",
+      short:"You want to be the one who always gets the shot.",
+      tagline:"You see a frame everyone else walks past, and you want that eye to be your actual job.",
+      why:[
+        "You notice light, composition, and moment in a way most people don't.",
+        "You're willing to shoot a lot of bad photos to eventually get the good ones.",
+        "You want creative work with a technical backbone you can keep sharpening for years."
+      ],
+      actions:[
+        "Shoot consistently and finish real projects, not just single images — a themed series builds a stronger portfolio.",
+        "Learn your camera and editing software, like Lightroom, at a genuinely technical level, not just automatic mode.",
+        "Assist a working photographer in the genre you're drawn to — weddings, editorial, product, and portrait all differ a lot.",
+        "Build a focused portfolio site and actually put your work in front of potential clients or outlets.",
+        "Learn the business side early: licensing, pricing, and contracts, since most photographers are self-employed."
+      ],
+      resources:[
+        {name:"PetaPixel", url:"https://petapixel.com/", type:"Reading", desc:"Current photography industry news, gear reviews, and technique articles."},
+        {name:"Adobe Lightroom Tutorials", url:"https://helpx.adobe.com/lightroom/tutorials.html", type:"Course", desc:"Official tutorials for the editing software most photographers rely on."},
+        {name:"ASMP", url:"https://www.asmp.org/", type:"Organization", desc:"The American Society of Media Photographers, with business and contract resources."},
+        {name:"500px", url:"https://500px.com/", type:"Platform", desc:"A platform to showcase work and study what's resonating in the field."}
+      ]
+    },
+    interior: {
+      name:"Interior Design", code:"IN",
+      category:"creative",
+      short:"You want a room to feel exactly right, not just look good.",
+      tagline:"You think about how a space functions for the people living in it, not just how it photographs.",
+      why:[
+        "You think spatially and materially, and you notice when a room's flow doesn't work.",
+        "You care about both aesthetics and the practical constraints — budget, building codes, and function.",
+        "You want client-facing creative work with a tangible, physical result."
+      ],
+      actions:[
+        "Build a portfolio with real projects, even small ones like a single-room redesign for a friend or family member.",
+        "Learn a design tool like SketchUp or AutoCAD and get comfortable with space planning fundamentals.",
+        "Study materials, lighting, and furniture sourcing deliberately, not just visual style.",
+        "Intern or assist a working interior designer to see how client relationships and budgets actually work.",
+        "Understand licensure and certification requirements in your region, since they vary quite a bit."
+      ],
+      resources:[
+        {name:"NCIDQ", url:"https://www.ncidq.org/", type:"Certification", desc:"The recognized credentialing exam for professional interior designers."},
+        {name:"ASID", url:"https://www.asid.org/", type:"Organization", desc:"The American Society of Interior Designers, with student and career resources."},
+        {name:"SketchUp", url:"https://www.sketchup.com/", type:"Tool", desc:"An accessible 3D design tool widely used for space planning."},
+        {name:"Architectural Digest: Design", url:"https://www.architecturaldigest.com/design", type:"Reading", desc:"A widely-read source for interior design projects and trends worth studying."}
+      ]
+    },
+    agriculture: {
+      name:"Agriculture / Farming", code:"AG",
+      category:"science",
+      short:"You want to grow the food that actually feeds people.",
+      tagline:"You think in seasons, soil, and yield, and you want that to be the actual work, not a hobby.",
+      why:[
+        "You want work connected directly to land and the physical world, not just an office.",
+        "You're comfortable with long timelines and factors you can't fully control, like weather.",
+        "You care about food systems and want your career to have a direct hand in them."
+      ],
+      actions:[
+        "Get real hands-on experience: work or volunteer on a working farm for at least one full season.",
+        "Learn the business side early — most farming careers are as much about margins and markets as growing.",
+        "Study a specific area that interests you: crop science, livestock, sustainable practices, or agtech.",
+        "Look into land-grant university extension programs; they offer serious, often free, practical resources.",
+        "Consider the capital and land-access realities honestly, and research programs that help new farmers get started."
+      ],
+      resources:[
+        {name:"USDA New Farmers", url:"https://www.usda.gov/topics/farming/beginning-farmers-and-ranchers", type:"Organization", desc:"U.S. government resources specifically for people starting in agriculture."},
+        {name:"Cooperative Extension System", url:"https://www.usda.gov/topics/farming/extension-services", type:"Program", desc:"Land-grant university programs offering free, practical agricultural expertise."},
+        {name:"Modern Farmer", url:"https://modernfarmer.com/", type:"Reading", desc:"Accessible journalism covering the realities of contemporary farming."},
+        {name:"FFA", url:"https://www.ffa.org/", type:"Organization", desc:"A student organization building agricultural and leadership skills."}
+      ]
+    }
+  };
+
+  const categoryMeta = {
+    tech:      { label:"Tech & Engineering", color:"var(--cat-tech)",
+                 icon:'<path d="M12 8v1M12 15v1M8 12H7M17 12h-1M9.5 9.5l-.7-.7M15.2 15.2l-.7-.7M9.5 14.5l-.7.7M15.2 8.8l-.7.7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.4"/>' },
+    business:  { label:"Business & Finance", color:"var(--cat-business)",
+                 icon:'<path d="M4 18V10M9 18V6M14 18v-5M19 18V9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M4 18h15" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>' },
+    health:    { label:"Healthcare", color:"var(--cat-health)",
+                 icon:'<path d="M4 12h3l2-4 3 8 2-5h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' },
+    science:   { label:"Science & Nature", color:"var(--cat-science)",
+                 icon:'<path d="M12 4c-4 3-6 6-6 9a6 6 0 0 0 12 0c0-3-2-6-6-9Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" fill="none"/><path d="M12 9v9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>' },
+    creative:  { label:"Creative & Media", color:"var(--cat-creative)",
+                 icon:'<path d="M12 4a8 8 0 1 0 0 16c1 0 1.6-.6 1.6-1.4 0-.4-.2-.7-.2-1.1 0-.8.6-1.3 1.4-1.3H16a4 4 0 0 0 4-4c0-4.4-3.6-8-8-8Z" stroke="currentColor" stroke-width="1.3" fill="none"/><circle cx="8.5" cy="11" r="1" fill="currentColor"/><circle cx="12" cy="8.2" r="1" fill="currentColor"/><circle cx="15.3" cy="10.5" r="1" fill="currentColor"/>' },
+    civic:     { label:"Civic & Public Service", color:"var(--cat-civic)",
+                 icon:'<path d="M12 4v16M6 8l-2.5 5a2.5 2.5 0 0 0 5 0L6 8Zm12 0l-2.5 5a2.5 2.5 0 0 0 5 0L18 8ZM4 8h4M16 8h4M4 20h16" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' },
+    trades:    { label:"Trades & Craft", color:"var(--cat-trades)",
+                 icon:'<path d="M14.7 6.3a2 2 0 0 1 2.8 2.8l-7.1 7.1-3.5.7.7-3.5 7.1-7.1Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" fill="none"/>' }
+  };
+
+  const questions = [
+    { prompt:"What kind of problems energize you most?", options:[
+      {text:"Building systems and tools other people end up relying on.", scores:{swe:2, hw:1}},
+      {text:"Finding patterns hidden in a pile of numbers.", scores:{data:2, finance:1}},
+      {text:"Understanding what people actually need and shaping something around it.", scores:{pm:2, design:1, consulting:1}},
+      {text:"Helping someone through a difficult moment.", scores:{medicine:2, education:1, nursing:1}}
+    ]},
+    { prompt:"Pick the Friday afternoon that sounds most satisfying.", options:[
+      {text:"Walking through how a building or bridge was actually engineered.", scores:{civil:2, hw:1}},
+      {text:"Sketching and prototyping how something should look and feel.", scores:{design:2, creative:1}},
+      {text:"Pitching an idea to friends and watching their reaction.", scores:{founder:2, marketing:1}},
+      {text:"Fixing something physical with your own hands.", scores:{trades:2, hw:1}}
+    ]},
+    { prompt:"In group projects, you're usually the one who...", options:[
+      {text:"Writes the plan and keeps everyone aligned on priorities.", scores:{pm:2, founder:1}},
+      {text:"Does the deepest technical or structural work.", scores:{civil:2, swe:1}},
+      {text:"Pulls the research and data together to back decisions.", scores:{data:2, science:1}},
+      {text:"Makes sure everyone actually understands what's going on.", scores:{education:2, law:1, hr:1}}
+    ]},
+    { prompt:"Which environment appeals to you more?", options:[
+      {text:"A fast-moving startup where the plan changes weekly.", scores:{founder:2, marketing:1, sales:1}},
+      {text:"A structured company with room to go deep on one technical craft.", scores:{hw:2, civil:1}},
+      {text:"A research lab or academic department.", scores:{science:2, data:1}},
+      {text:"A courtroom, government office, or nonprofit.", scores:{law:2, policy:1}}
+    ]},
+    { prompt:"What's most satisfying to you, honestly?", options:[
+      {text:"Building something with your hands you can point to and say, \"I made that.\"", scores:{trades:2, swe:1}},
+      {text:"A design that visibly makes someone's day easier.", scores:{design:2, creative:1}},
+      {text:"A patient or student who improves because of you.", scores:{medicine:2, education:1}},
+      {text:"A growth number moving because of a call you made.", scores:{marketing:2, finance:1}}
+    ]},
+    { prompt:"If you had a year to master one new skill, which would you pick?", options:[
+      {text:"Serious programming or engineering ability.", scores:{swe:2, civil:1}},
+      {text:"Statistics and machine learning.", scores:{data:2, science:1}},
+      {text:"Financial modeling and analysis.", scores:{finance:2, pm:1}},
+      {text:"Public speaking and persuasive writing.", scores:{creative:2, policy:1, sales:1}}
+    ]},
+    { prompt:"Which subject in school did you actually enjoy?", options:[
+      {text:"Math or physics.", scores:{hw:2, civil:1}},
+      {text:"Biology or chemistry.", scores:{medicine:2, science:1}},
+      {text:"History, government, or debate.", scores:{law:2, policy:1}},
+      {text:"Art, English, or media.", scores:{creative:2, design:1}}
+    ]},
+    { prompt:"When something breaks, your instinct is to...", options:[
+      {text:"Take it apart and figure out exactly how it works.", scores:{trades:2, hw:1}},
+      {text:"Look for the pattern behind why it broke.", scores:{data:2, swe:1}},
+      {text:"Think about who's affected and how to make it right.", scores:{policy:2, law:1, hr:1}},
+      {text:"Redesign it so it doesn't happen again.", scores:{design:2, civil:1}}
+    ]},
+    { prompt:"What kind of impact do you want your work to have?", options:[
+      {text:"Direct — helping specific people, one at a time.", scores:{medicine:2, education:1, nursing:1}},
+      {text:"Structural — shaping how a whole system works.", scores:{policy:2, civil:1, enviro:1}},
+      {text:"Scalable — reaching thousands of people through a product.", scores:{swe:2, marketing:1}},
+      {text:"Lasting — building something financially durable.", scores:{finance:2, founder:1}}
+    ]},
+    { prompt:"Which of these would you rather spend a semester doing?", options:[
+      {text:"Building a robot, engine, or structure from scratch.", scores:{hw:2, trades:1}},
+      {text:"Writing a research paper on a real dataset.", scores:{science:2, data:1}},
+      {text:"Running a small business or student club.", scores:{founder:2, marketing:1}},
+      {text:"Competing in mock trial or student government.", scores:{law:2, policy:1}}
+    ]},
+    { prompt:"Which compliment would mean more to you?", options:[
+      {text:"\"You explain things so clearly, I finally get it.\"", scores:{education:2, creative:1}},
+      {text:"\"That's the most elegant piece of code I've seen.\"", scores:{swe:2, data:1}},
+      {text:"\"You have a genuinely great eye for design.\"", scores:{design:2, creative:1}},
+      {text:"\"You really know how to read people.\"", scores:{marketing:2, pm:1, sales:1}}
+    ]},
+    { prompt:"Pick the workspace that appeals to you most.", options:[
+      {text:"A workshop or job site, tools in hand.", scores:{trades:2, civil:1}},
+      {text:"A hospital, clinic, or lab.", scores:{medicine:2, science:1}},
+      {text:"An office full of spreadsheets and dashboards.", scores:{finance:2, data:1}},
+      {text:"A studio or newsroom full of ideas in progress.", scores:{creative:2, design:1}}
+    ]},
+    { prompt:"Which kind of puzzle would you rather spend a weekend on?", options:[
+      {text:"Finding the vulnerability in a system before someone else does.", scores:{cyber:2, data:1}},
+      {text:"Designing a building that's both beautiful and structurally sound.", scores:{arch:2, civil:1}},
+      {text:"Figuring out why a team keeps missing its deadlines.", scores:{consulting:2, pm:1}},
+      {text:"Understanding why someone reacted the way they did.", scores:{psych:2, education:1}}
+    ]},
+    { prompt:"What kind of conversation actually energizes you?", options:[
+      {text:"Closing a deal or convincing someone to say yes.", scores:{sales:2, marketing:1}},
+      {text:"Helping two coworkers navigate a conflict fairly.", scores:{hr:2, law:1}},
+      {text:"Walking a patient through a treatment plan with real bedside care.", scores:{nursing:2, medicine:1}},
+      {text:"Debating how a company should cut costs without breaking morale.", scores:{consulting:2, finance:1}}
+    ]},
+    { prompt:"Which cause would you want your career to quietly serve?", options:[
+      {text:"Protecting people's data and privacy.", scores:{cyber:2, policy:1}},
+      {text:"Making workplaces fairer and less dysfunctional.", scores:{hr:2, education:1}},
+      {text:"Slowing down environmental damage before it's irreversible.", scores:{enviro:2, science:1}},
+      {text:"Making sure people get real support before a mental health crisis.", scores:{psych:2, medicine:1}}
+    ]},
+    { prompt:"Pick the type of project you'd rather lead.", options:[
+      {text:"Auditing a company's systems for security gaps.", scores:{cyber:2, data:1}},
+      {text:"Designing a building from concept sketch to construction drawings.", scores:{arch:2, design:1}},
+      {text:"Advising a client on how to restructure their business.", scores:{consulting:2, founder:1}},
+      {text:"Building a sustainability plan for a city or a company.", scores:{enviro:2, civil:1}}
+    ]},
+    { prompt:"Which compliment would actually land for you?", options:[
+      {text:"\"You could sell ice to a penguin.\"", scores:{sales:2, marketing:1}},
+      {text:"\"People trust you with things they wouldn't tell anyone else.\"", scores:{psych:2, hr:1}},
+      {text:"\"You always find the flaw nobody else catches.\"", scores:{cyber:2, law:1}},
+      {text:"\"You make people feel like they're in genuinely good hands.\"", scores:{nursing:2, medicine:1}}
+    ]},
+    { prompt:"Which workplace problem would you actually enjoy fixing?", options:[
+      {text:"A hiring process that keeps losing good candidates.", scores:{hr:2, consulting:1}},
+      {text:"A building design that doesn't meet code.", scores:{arch:2, civil:1}},
+      {text:"A network that just got breached.", scores:{cyber:2, swe:1}},
+      {text:"A supply chain with a bad environmental footprint.", scores:{enviro:2, policy:1}}
+    ]},
+    { prompt:"Which engineering domain would you want to spend a career mastering?", options:[
+      {text:"Circuits, power systems, and electronics.", scores:{ee:2, hw:1}},
+      {text:"Aircraft, spacecraft, and propulsion.", scores:{aero:2, hw:1}},
+      {text:"The human body as a system to design for.", scores:{biomed:2, medicine:1}},
+      {text:"Chemical processes at industrial scale.", scores:{chemeng:2, science:1}}
+    ]},
+    { prompt:"Which kind of patient or client interaction appeals to you most?", options:[
+      {text:"Treating pets and animals directly.", scores:{vet:2, medicine:1}},
+      {text:"Working inside someone's mouth all day, precisely.", scores:{dentist:2, medicine:1}},
+      {text:"Making sure people take the right medication safely.", scores:{pharm:2, nursing:1}},
+      {text:"Helping someone recover movement after an injury.", scores:{pt:2, medicine:1}}
+    ]},
+    { prompt:"Which kind of numbers work sounds most satisfying?", options:[
+      {text:"Making sure a company's books are accurate and compliant.", scores:{accounting:2, finance:1}},
+      {text:"Calculating the odds of rare, expensive events.", scores:{actuary:2, finance:1}},
+      {text:"Helping someone buy, sell, or invest in property.", scores:{realestate:2, sales:1}},
+      {text:"Making sure a product gets from factory to shelf on time.", scores:{logistics:2, finance:1}}
+    ]},
+    { prompt:"Which creative medium would you want to actually work in professionally?", options:[
+      {text:"Designing and building playable games.", scores:{gamedev:2, swe:1}},
+      {text:"Directing or editing film and video.", scores:{film:2, creative:1}},
+      {text:"Performing or composing music.", scores:{music:2, creative:1}},
+      {text:"Reporting a story accurately under deadline.", scores:{journalism:2, creative:1}}
+    ]},
+    { prompt:"Which kind of craft would you want to spend years perfecting?", options:[
+      {text:"Designing clothing people actually wear.", scores:{fashion:2, design:1}},
+      {text:"Cooking food people remember for years.", scores:{culinary:2, trades:1}},
+      {text:"Capturing a single perfect photograph.", scores:{photography:2, creative:1}},
+      {text:"Shaping a room so it feels exactly right.", scores:{interior:2, arch:1}}
+    ]},
+    { prompt:"Which high-stakes environment would you actually want to work in?", options:[
+      {text:"Running a hotel or resort so guests have a flawless stay.", scores:{hospitality:2, sales:1}},
+      {text:"Flying an aircraft and owning that responsibility.", scores:{aviation:2, hw:1}},
+      {text:"Serving in a structured chain of command with a real mission.", scores:{military:2, policy:1}},
+      {text:"Making split-second calls that affect a patient's life.", scores:{medicine:2, nursing:1}}
+    ]},
+    { prompt:"Which impact on the physical world excites you most?", options:[
+      {text:"Deciding how a neighborhood or city should grow.", scores:{urbanplanning:2, civil:1}},
+      {text:"Being the person a family calls in their hardest moment.", scores:{socialwork:2, psych:1}},
+      {text:"Growing the food that actually feeds people.", scores:{agriculture:2, enviro:1}},
+      {text:"Designing the building someone will live or work in.", scores:{arch:2, interior:1}}
+    ]},
+    { prompt:"Which of these would you rather be known for?", options:[
+      {text:"The most technically precise engineer in the room.", scores:{ee:2, chemeng:1}},
+      {text:"The person who always gets the shot.", scores:{photography:2, film:1}},
+      {text:"The most trusted advisor for people's biggest purchase.", scores:{realestate:2, finance:1}},
+      {text:"The one who keeps a complex operation running on time.", scores:{logistics:2, aviation:1}}
+    ]},
+    { prompt:"Pick the kind of research or craft problem you'd enjoy most.", options:[
+      {text:"Understanding how the human body heals and moves.", scores:{pt:2, biomed:1}},
+      {text:"Getting a chemical process to scale safely.", scores:{chemeng:2, science:1}},
+      {text:"Modeling risk well enough to price it correctly.", scores:{actuary:2, data:1}},
+      {text:"Getting an aircraft's systems to work flawlessly together.", scores:{aero:2, ee:1}}
+    ]},
+    { prompt:"What kind of stage would you want, if any?", options:[
+      {text:"A literal stage — performing in front of people.", scores:{music:2, creative:1}},
+      {text:"A kitchen line during the dinner rush.", scores:{culinary:2, trades:1}},
+      {text:"A newsroom on a breaking story.", scores:{journalism:2, policy:1}},
+      {text:"No stage at all — just quiet, focused, expert work.", scores:{accounting:2, science:1}}
+    ]},
+    { prompt:"Which of these problems would you actually want to be responsible for solving?", options:[
+      {text:"A family that can't find safe, stable housing.", scores:{socialwork:2, policy:1}},
+      {text:"A farm that needs to produce more with less water.", scores:{agriculture:2, enviro:1}},
+      {text:"A city block that needs a smarter traffic and zoning plan.", scores:{urbanplanning:2, civil:1}},
+      {text:"A brand that needs a completely new visual identity.", scores:{fashion:2, design:1}}
+    ]},
+    { prompt:"Which working style fits you best?", options:[
+      {text:"Structured hierarchy, clear rank, and a real mission.", scores:{military:2, policy:1}},
+      {text:"A guest-facing role where every detail of the experience is yours to control.", scores:{hospitality:2, culinary:1}},
+      {text:"The cockpit — total ownership over a single, high-stakes system.", scores:{aviation:2, ee:1}},
+      {text:"A studio or gallery where your visual taste is the product.", scores:{interior:2, photography:1}}
+    ]},
+    { prompt:"Which of these would you find most rewarding to specialize in?", options:[
+      {text:"Genetics, biotech, or the biology behind new medicine.", scores:{biomed:2, science:1}},
+      {text:"Caring for animals who can't tell you what's wrong.", scores:{vet:2, medicine:1}},
+      {text:"Being the last check before someone takes a new medication.", scores:{pharm:2, nursing:1}},
+      {text:"Building the game world other people will spend hours inside.", scores:{gamedev:2, swe:1}}
+    ]},
+    { prompt:"Which of these projects would actually excite you?", options:[
+      {text:"Editing raw footage into a story that actually lands.", scores:{film:2, creative:1}},
+      {text:"Perfecting a dosage or treatment plan patient by patient.", scores:{pharm:2, medicine:1}},
+      {text:"Diagnosing what's wrong with a sick animal from limited clues.", scores:{vet:2, science:1}},
+      {text:"Engineering a new material or drug at the molecular level.", scores:{biomed:2, chemeng:1}}
+    ]}
+  ];
+
+  // ---- Scroll reveal ----
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function armReveal(){
+    const targets = document.querySelectorAll('.reveal:not(.in-view)');
+    if(prefersReduced){ targets.forEach(t=>t.classList.add('in-view')); return; }
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){ entry.target.classList.add('in-view'); io.unobserve(entry.target); }
+      });
+    }, { threshold:0.12, rootMargin:'0px 0px -40px 0px' });
+    targets.forEach(t=> io.observe(t));
+  }
+  // Re-arm whenever new .reveal nodes are added dynamically (e.g. path grid on load,
+  // or results content); this guards against timing races with font/image loads.
+  armReveal();
+  window.addEventListener('load', armReveal);
+
+  // ---- Magnetic tilt on cards ----
+  const tiltEnabled = window.matchMedia('(hover:hover)').matches && !prefersReduced;
+  const wiredTilt = new WeakSet();
+  function armTilt(){
+    if(!tiltEnabled) return;
+    document.querySelectorAll('.tilt').forEach(card=>{
+      if(wiredTilt.has(card)) return;
+      wiredTilt.add(card);
+      card.addEventListener('mousemove', (e)=>{
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width;   // 0..1
+        const py = (e.clientY - r.top) / r.height;   // 0..1
+        const rx = (0.5 - py) * 10;  // rotateX
+        const ry = (px - 0.5) * 12;  // rotateY
+        card.style.transform = `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+      });
+      card.addEventListener('mouseleave', ()=>{
+        card.style.transform = '';
+      });
+    });
+  }
+
+  const state = { index:0, answers:new Array(questions.length).fill(null), scores:{} };
+
+  // ---- Path preview grid: category tabs, search, and filtered rendering ----
+  const pathGrid = document.getElementById('pathGrid');
+  const pathTabs = document.getElementById('pathTabs');
+  const pathSearch = document.getElementById('pathSearch');
+  const pathEmpty = document.getElementById('pathEmpty');
+  const pathState = { category:'all', query:'' };
+
+  function buildPathTabs(){
+    const allTab = document.createElement('button');
+    allTab.type = 'button';
+    allTab.className = 'path-tab active';
+    allTab.setAttribute('role','tab');
+    allTab.setAttribute('aria-selected','true');
+    allTab.dataset.cat = 'all';
+    allTab.innerHTML = `<span class="dot"></span>All paths`;
+    pathTabs.appendChild(allTab);
+
+    Object.entries(categoryMeta).forEach(([key, meta])=>{
+      const tab = document.createElement('button');
+      tab.type = 'button';
+      tab.className = 'path-tab';
+      tab.setAttribute('role','tab');
+      tab.setAttribute('aria-selected','false');
+      tab.dataset.cat = key;
+      tab.style.setProperty('--cat-color', meta.color);
+      tab.innerHTML = `<span class="dot"></span>${meta.label}`;
+      pathTabs.appendChild(tab);
+    });
+
+    pathTabs.querySelectorAll('.path-tab').forEach(tab=>{
+      tab.addEventListener('click', ()=>{
+        pathTabs.querySelectorAll('.path-tab').forEach(t=>{
+          t.classList.remove('active'); t.setAttribute('aria-selected','false');
+        });
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected','true');
+        pathState.category = tab.dataset.cat;
+        renderPathGrid();
+      });
+    });
+  }
+
+  function renderPathGrid(){
+    pathGrid.innerHTML = '';
+    const q = pathState.query.trim().toLowerCase();
+    const entries = Object.entries(careers).filter(([key, c])=>{
+      const matchesCat = pathState.category === 'all' || c.category === pathState.category;
+      const matchesQuery = !q || c.name.toLowerCase().includes(q) || c.short.toLowerCase().includes(q);
+      return matchesCat && matchesQuery;
+    });
+
+    pathEmpty.hidden = entries.length > 0;
+    entries.forEach(([key, c])=>{
+      const meta = categoryMeta[c.category] || {};
+      const div = document.createElement('div');
+      div.className = 'path-card reveal tilt in-view';
+      div.style.setProperty('--cat-color', meta.color || 'var(--brass)');
+      div.innerHTML = `
+        <div class="tag"><svg viewBox="0 0 24 24" fill="none">${meta.icon || ''}</svg></div>
+        <span class="cat-label">${meta.label || ''}</span>
+        <h4>${c.name}</h4>
+        <p>${c.short}</p>`;
+      pathGrid.appendChild(div);
+    });
+    armTilt();
+  }
+
+  buildPathTabs();
+  renderPathGrid();
+
+  let searchDebounce;
+  pathSearch.addEventListener('input', ()=>{
+    clearTimeout(searchDebounce);
+    searchDebounce = setTimeout(()=>{
+      pathState.query = pathSearch.value;
+      renderPathGrid();
+    }, 120);
+  });
+
+  // ---- Route trail ----
+  const routeTrail = document.getElementById('routeTrail');
+  function renderTrail(){
+    routeTrail.innerHTML = '';
+    questions.forEach((q, i)=>{
+      const wp = document.createElement('div');
+      wp.className = 'wp';
+      const dotState = i < state.index ? 'done' : (i === state.index ? 'current' : '');
+      const visited = i < state.index;
+      if(visited){
+        wp.innerHTML = `<button type="button" class="wp-dot ${dotState}" aria-label="Jump back to question ${i+1}"></button>`;
+        wp.querySelector('.wp-dot').addEventListener('click', ()=> goToQuestion(i, 'back'));
+      } else {
+        wp.innerHTML = `<div class="wp-dot ${dotState}" aria-hidden="true"></div>`;
+      }
+      routeTrail.appendChild(wp);
+      if(i < questions.length - 1){
+        const seg = document.createElement('div');
+        seg.className = 'wp-seg' + (i < state.index ? ' done' : '');
+        routeTrail.appendChild(seg);
+      }
+    });
+  }
+
+  // ---- Quiz rendering ----
+  const qEyebrow = document.getElementById('qEyebrow');
+  const qPrompt = document.getElementById('qPrompt');
+  const qOptions = document.getElementById('qOptions');
+  const qPanel = document.getElementById('qPanel');
+  const backBtn = document.getElementById('backBtn');
+  const quizHint = document.getElementById('quizHint');
+  const topProgressFill = document.getElementById('topProgressFill');
+  const reducedMotionMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function updateTopProgress(fraction){
+    topProgressFill.style.width = Math.round(fraction*100) + '%';
+  }
+
+  function renderQuestion(){
+    const q = questions[state.index];
+    qEyebrow.textContent = `Question ${state.index+1} of ${questions.length}`;
+    qPrompt.textContent = q.prompt;
+    qOptions.innerHTML = '';
+    qOptions.setAttribute('role', 'radiogroup');
+    qOptions.setAttribute('aria-label', q.prompt);
+    q.options.forEach((opt, i)=>{
+      const isSelected = state.answers[state.index] === i;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'option' + (isSelected ? ' selected' : '');
+      btn.setAttribute('role', 'radio');
+      btn.setAttribute('aria-checked', String(isSelected));
+      btn.tabIndex = (isSelected || (state.answers[state.index] === null && i === 0)) ? 0 : -1;
+      btn.innerHTML = `<span class="radio"></span><span>${opt.text}</span>`;
+      btn.addEventListener('click', ()=> selectOption(i));
+      btn.addEventListener('keydown', (e)=>{
+        const opts = Array.from(qOptions.querySelectorAll('.option'));
+        const idx = opts.indexOf(btn);
+        if(e.key === 'ArrowDown' || e.key === 'ArrowRight'){
+          e.preventDefault();
+          const next = opts[(idx + 1) % opts.length];
+          opts.forEach(o=> o.tabIndex = -1);
+          next.tabIndex = 0; next.focus();
+        } else if(e.key === 'ArrowUp' || e.key === 'ArrowLeft'){
+          e.preventDefault();
+          const prev = opts[(idx - 1 + opts.length) % opts.length];
+          opts.forEach(o=> o.tabIndex = -1);
+          prev.tabIndex = 0; prev.focus();
+        } else if(e.key === 'Enter' || e.key === ' '){
+          e.preventDefault();
+          selectOption(i);
+        }
+      });
+      qOptions.appendChild(btn);
+    });
+    backBtn.style.visibility = state.index === 0 ? 'hidden' : 'visible';
+    quizHint.textContent = state.answers[state.index] !== null ? 'Advancing…' : 'Select an answer to continue';
+    renderTrail();
+    updateTopProgress((state.index) / questions.length);
+    document.getElementById('liveRegion').textContent = `Question ${state.index+1} of ${questions.length}: ${q.prompt}`;
+  }
+
+  function goToQuestion(newIndex, direction){
+    // direction: 'forward' or 'back'
+    if(reducedMotionMQ.matches){
+      state.index = newIndex;
+      renderQuestion();
+      return;
+    }
+    qPanel.classList.add(direction === 'forward' ? 'q-exit-left' : 'q-exit-right');
+    setTimeout(()=>{
+      state.index = newIndex;
+      renderQuestion();
+      qPanel.classList.remove('q-exit-left', 'q-exit-right');
+      qPanel.classList.add(direction === 'forward' ? 'q-enter-from-right' : 'q-enter-from-left');
+      requestAnimationFrame(()=>{
+        requestAnimationFrame(()=>{
+          qPanel.classList.remove('q-enter-from-right', 'q-enter-from-left');
+        });
+      });
+    }, 220);
+  }
+
+  function selectOption(i){
+    state.answers[state.index] = i;
+    renderQuestion();
+    updateTopProgress((state.index + 1) / questions.length);
+    setTimeout(()=>{
+      if(state.index < questions.length - 1){
+        goToQuestion(state.index + 1, 'forward');
+        document.getElementById('quiz').scrollIntoView({behavior:'smooth', block:'start'});
+      } else {
+        computeResults();
+        showResults();
+      }
+    }, 320);
+  }
+
+  backBtn.addEventListener('click', ()=>{
+    if(state.index > 0){ goToQuestion(state.index - 1, 'back'); }
+  });
+
+  // ---- Scoring ----
+  function computeResults(){
+    const scores = {};
+    Object.keys(careers).forEach(k => scores[k] = 0);
+    questions.forEach((q, qi)=>{
+      const chosen = state.answers[qi];
+      if(chosen === null) return;
+      const opt = q.options[chosen];
+      Object.entries(opt.scores).forEach(([career, pts])=>{
+        scores[career] = (scores[career]||0) + pts;
+      });
+    });
+    state.scores = scores;
+  }
+
+  function topThree(){
+    const entries = Object.entries(state.scores).sort((a,b)=> b[1]-a[1]);
+    return { primary: entries[0], others: [entries[1], entries[2]], all: entries };
+  }
+
+  // ---- Results rendering ----
+  function animateCount(el, to){
+    const prefersReducedLocal = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(prefersReducedLocal){ el.textContent = to + '%'; return; }
+    const duration = 900;
+    const start = performance.now();
+    function tick(now){
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = Math.round(eased * to) + '%';
+      if(t < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function pctFor(key){
+    const { all } = topThree();
+    const total = all.reduce((s,[,v])=>s+v,0) || 1;
+    const score = state.scores[key] || 0;
+    return Math.max(14, Math.round((score/total)*100));
+  }
+
+  function renderResultFor(key){
+    const c = careers[key];
+    const pct = pctFor(key);
+
+    document.getElementById('resTitle').textContent = c.name;
+    document.getElementById('resTagline').textContent = c.tagline;
+    animateCount(document.getElementById('cfPercent'), pct);
+    document.getElementById('cfFill').style.width = pct + '%';
+
+    // Needle settles closer to true north (0deg) the higher the confidence.
+    const needle = document.getElementById('resultNeedle');
+    const deviation = (100 - pct) * 1.6;
+    const sign = (c.code.charCodeAt(0) % 2 === 0) ? 1 : -1;
+    needle.style.transform = `rotate(${sign * deviation}deg)`;
+
+    document.getElementById('firstMoveText').textContent = c.actions[0];
+
+    const whyEl = document.getElementById('resWhy');
+    whyEl.innerHTML = '';
+    c.why.forEach((w, idx)=>{
+      const li = document.createElement('li');
+      li.className = 'reveal';
+      li.style.transitionDelay = (idx * 0.08) + 's';
+      li.textContent = w;
+      whyEl.appendChild(li);
+    });
+
+    const actionsEl = document.getElementById('resActions');
+    actionsEl.innerHTML = '';
+    c.actions.slice(1).forEach((a, idx)=>{
+      const li = document.createElement('li');
+      li.className = 'reveal';
+      li.style.transitionDelay = (idx * 0.07) + 's';
+      li.innerHTML = `<p>${a}</p>`;
+      actionsEl.appendChild(li);
+    });
+
+    const resEl = document.getElementById('resResources');
+    resEl.innerHTML = '';
+    c.resources.forEach((r, idx)=>{
+      const a = document.createElement('a');
+      a.className = 'resource-card tilt reveal';
+      a.style.transitionDelay = (idx * 0.08) + 's';
+      a.href = r.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.innerHTML = `<span class="rtype">${r.type}</span><span class="rname">${r.name}</span><span class="rdesc">${r.desc}</span>`;
+      resEl.appendChild(a);
+    });
+
+    document.getElementById('liveRegion').textContent = `Showing ${c.name}, ${pct}% route confidence.`;
+  }
+
+  function renderMatchStrip(){
+    const { others } = topThree();
+    const strip = document.getElementById('matchStrip');
+    strip.innerHTML = '';
+    others.forEach(([key])=>{
+      if(!key) return;
+      const c = careers[key];
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'match-card';
+      btn.innerHTML = `<span class="m-pct">${pctFor(key)}% confidence</span><span class="m-name">${c.name}</span><span class="m-cta">View this path →</span>`;
+      btn.addEventListener('click', ()=>{
+        renderResultFor(key);
+        renderMatchStrip();
+        armReveal(); armTilt();
+        document.getElementById('results').scrollIntoView({behavior:'smooth', block:'start'});
+      });
+      strip.appendChild(btn);
+    });
+  }
+
+  function showResults(){
+    const { primary } = topThree();
+    renderResultFor(primary[0]);
+    renderMatchStrip();
+
+    document.getElementById('quiz').classList.remove('active');
+    document.getElementById('results').classList.add('active');
+    updateTopProgress(0);
+    document.getElementById('results').scrollIntoView({behavior:'smooth', block:'start'});
+    armReveal();
+    armTilt();
+  }
+
+  document.getElementById('printBtn').addEventListener('click', ()=> window.print());
+
+  // ---- Start / retake ----
+  function startQuiz(){
+    state.index = 0;
+    state.answers = new Array(questions.length).fill(null);
+    document.getElementById('results').classList.remove('active');
+    document.getElementById('quiz').classList.add('active');
+    renderQuestion();
+    closeMobileMenu();
+    document.getElementById('quiz').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  document.getElementById('heroStart').addEventListener('click', (e)=>{ e.preventDefault(); startQuiz(); });
+  document.getElementById('navStart').addEventListener('click', (e)=>{ e.preventDefault(); startQuiz(); });
+  document.getElementById('mobileStart').addEventListener('click', (e)=>{ e.preventDefault(); startQuiz(); });
+  document.getElementById('retakeBtn').addEventListener('click', startQuiz);
+
+  // ---- In-page scroll buttons ----
+  // (these are plain <button> elements, not <a href="#...">, specifically so there's
+  // no href for any host/preview environment to intercept as outbound navigation.)
+  document.querySelectorAll('[data-scroll]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const hash = btn.getAttribute('data-scroll');
+      if(hash === '#top' || hash === '#'){
+        window.scrollTo({ top:0, behavior: prefersReducedGlobal() ? 'auto' : 'smooth' });
+        return;
+      }
+      const target = document.querySelector(hash);
+      if(target){
+        target.scrollIntoView({ behavior: prefersReducedGlobal() ? 'auto' : 'smooth', block:'start' });
+        if(target.hasAttribute('tabindex')) target.focus({ preventScroll:true });
+      }
+    });
+  });
+  function prefersReducedGlobal(){
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  // ---- Mobile menu ----
+  const navToggle = document.getElementById('navToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  function closeMobileMenu(){
+    mobileMenu.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  }
+  navToggle.addEventListener('click', ()=>{
+    const isOpen = mobileMenu.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(isOpen));
+  });
+  mobileMenu.querySelectorAll('.navlink').forEach(a=>{
+    a.addEventListener('click', closeMobileMenu);
+  });
+
+  // ---- Button ripple ----
+  document.querySelectorAll('.btn-primary, .btn-ghost, .nav-cta').forEach(btn=>{
+    btn.addEventListener('click', (e)=>{
+      const r = btn.getBoundingClientRect();
+      const size = Math.max(r.width, r.height) * 1.4;
+      const span = document.createElement('span');
+      span.className = 'ripple';
+      span.style.width = span.style.height = size + 'px';
+      span.style.left = (e.clientX - r.left - size/2) + 'px';
+      span.style.top = (e.clientY - r.top - size/2) + 'px';
+      btn.appendChild(span);
+      span.addEventListener('animationend', ()=> span.remove());
+    });
+  });
+
+  // ---- Hero cursor spotlight ----
+  const heroEl = document.querySelector('.hero');
+  const spotlight = document.getElementById('heroSpotlight');
+  if(heroEl && spotlight && !prefersReduced){
+    heroEl.addEventListener('mousemove', (e)=>{
+      const r = heroEl.getBoundingClientRect();
+      spotlight.style.setProperty('--sx', (e.clientX - r.left) + 'px');
+      spotlight.style.setProperty('--sy', (e.clientY - r.top) + 'px');
+    });
+  }
+
+  // ---- Stat count-up ----
+  function animateStatNumber(el){
+    const to = parseInt(el.getAttribute('data-count'), 10);
+    if(prefersReduced){ el.textContent = to; return; }
+    const duration = 1200;
+    const start = performance.now();
+    function tick(now){
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = Math.round(eased * to);
+      if(t < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  const statEls = document.querySelectorAll('[data-count]');
+  if(statEls.length){
+    const statIO = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){ animateStatNumber(entry.target); statIO.unobserve(entry.target); }
+      });
+    }, { threshold:0.5 });
+    statEls.forEach(el=> statIO.observe(el));
+  }
+
+})();
+</script>
+</body>
+</html>
